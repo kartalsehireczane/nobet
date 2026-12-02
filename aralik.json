@@ -1,0 +1,1660 @@
+{
+ "version": 1,
+ "currentMonth": "2026-12",
+ "settings": {
+  "staffing": {
+   "weekday": {
+    "E24": 1,
+    "E14": 1,
+    "E8": 0,
+    "T24": 1,
+    "T8": 0
+   },
+   "holiday": {
+    "E24": 1,
+    "E14": 1,
+    "E8": 1,
+    "T24": 1,
+    "T8": 3
+   },
+   "extra": {
+    "E24": 1,
+    "E14": 1,
+    "E8": 1,
+    "T24": 1,
+    "T8": 1
+   }
+  },
+  "gaps": {
+   "24-24": 3,
+   "24-14": 2,
+   "24-8": 1,
+   "14-14": 1,
+   "14-8": 1,
+   "8-8": 1
+  },
+  "weights": {
+   "points": 10,
+   "total": 10,
+   "perType": 10,
+   "yearly": 10,
+   "consecWeekend": 10,
+   "spread": 10
+  },
+  "extraShift": 0,
+  "maxPtsDev": 2,
+  "maxShiftDev": 0,
+  "adjStart": "2027-01",
+  "prevRule": true,
+  "effort": "uzun"
+ },
+ "people": [
+  {
+   "id": "pmwv5aswf61ue",
+   "name": "Ata Bora AKÇİL",
+   "role": "E",
+   "hours": [],
+   "active": true
+  },
+  {
+   "id": "pmwv5aswfp4gj",
+   "name": "Elif KORKMAZ",
+   "role": "E",
+   "hours": [],
+   "active": true
+  },
+  {
+   "id": "pmwv5aswfk5xq",
+   "name": "Yasemin ERDEM",
+   "role": "E",
+   "hours": [
+    24,
+    14,
+    8
+   ],
+   "active": true
+  },
+  {
+   "id": "pmwv5aswftt03",
+   "name": "Dilara COŞKUN",
+   "role": "E",
+   "hours": [
+    24,
+    14,
+    8
+   ],
+   "active": true
+  },
+  {
+   "id": "pmwv5aswfj47y",
+   "name": "Gamze ÖZDEMİR",
+   "role": "E",
+   "hours": [
+    24,
+    14,
+    8
+   ],
+   "active": true
+  },
+  {
+   "id": "pmwv5aswfuzij",
+   "name": "Ayçe YILMAZ",
+   "role": "E",
+   "hours": [
+    14,
+    8
+   ],
+   "active": true
+  },
+  {
+   "id": "pmwv5aswfc8dw",
+   "name": "Aslı KEMAL",
+   "role": "E",
+   "hours": [],
+   "active": true
+  },
+  {
+   "id": "pmwv5aswf9am3",
+   "name": "Sena BAYKAR",
+   "role": "E",
+   "hours": [
+    24,
+    14,
+    8
+   ],
+   "active": true
+  },
+  {
+   "id": "pmwv5aswftipy",
+   "name": "Şeyda ŞENTÜRK",
+   "role": "E",
+   "hours": [
+    24,
+    14,
+    8
+   ],
+   "active": true
+  },
+  {
+   "id": "pmwv5aswfgw6x",
+   "name": "Mete KARAOSMANOĞLU",
+   "role": "E",
+   "hours": [
+    24,
+    14,
+    8
+   ],
+   "active": true
+  },
+  {
+   "id": "pmwv5aswfcp5m",
+   "name": "Ceren ZARNIKOĞLU",
+   "role": "E",
+   "hours": [
+    24,
+    14,
+    8
+   ],
+   "active": true
+  },
+  {
+   "id": "pmwv5aswfl2sp",
+   "name": "Hakan KARACA",
+   "role": "E",
+   "hours": [
+    24,
+    14,
+    8
+   ],
+   "active": true
+  },
+  {
+   "id": "pmwv5aswf8ma1",
+   "name": "Gökay BULUT",
+   "role": "E",
+   "hours": [
+    24,
+    14,
+    8
+   ],
+   "active": true
+  },
+  {
+   "id": "pmwv5aswfb76j",
+   "name": "Dilek TÜMER",
+   "role": "E",
+   "hours": [
+    24,
+    14,
+    8
+   ],
+   "active": true
+  },
+  {
+   "id": "pmwv5aswfj746",
+   "name": "Merve AYDIN",
+   "role": "E",
+   "hours": [
+    24,
+    14,
+    8
+   ],
+   "active": true
+  },
+  {
+   "id": "pmwv5aswfzu94",
+   "name": "Çağdaş YAVAN",
+   "role": "E",
+   "hours": [
+    24,
+    14,
+    8
+   ],
+   "active": true
+  },
+  {
+   "id": "pmwv5aswfwy6w",
+   "name": "Feyza YÜKSELER",
+   "role": "E",
+   "hours": [
+    14,
+    8
+   ],
+   "active": true
+  },
+  {
+   "id": "pmwv5aswfhag0",
+   "name": "Nilgün ŞİŞMAN",
+   "role": "E",
+   "hours": [],
+   "active": true
+  },
+  {
+   "id": "pmwv5aswfuagm",
+   "name": "Halime BAYRAM",
+   "role": "E",
+   "hours": [],
+   "active": true
+  },
+  {
+   "id": "pmwv5aswfv61d",
+   "name": "Sıla ERDOĞAN",
+   "role": "E",
+   "hours": [],
+   "active": true
+  },
+  {
+   "id": "pmwv5aswfvcmq",
+   "name": "M. Haktan ÖZSAĞIR",
+   "role": "E",
+   "hours": [
+    24,
+    14,
+    8
+   ],
+   "active": true
+  },
+  {
+   "id": "pmwv5aswfqcni",
+   "name": "Çağla ŞENEL",
+   "role": "E",
+   "hours": [
+    24,
+    14,
+    8
+   ],
+   "active": true
+  },
+  {
+   "id": "pmwv5aswfys85",
+   "name": "Gökçe Gül KOÇER",
+   "role": "E",
+   "hours": [
+    24,
+    14,
+    8
+   ],
+   "active": true
+  },
+  {
+   "id": "pmwv5aswfsyso",
+   "name": "Çiğdem DOĞAN",
+   "role": "E",
+   "hours": [
+    24,
+    14,
+    8
+   ],
+   "active": true
+  },
+  {
+   "id": "pmwv5aswfmtpa",
+   "name": "Eda KÖROĞLU",
+   "role": "E",
+   "hours": [],
+   "active": false
+  },
+  {
+   "id": "pmwv5aswfe3br",
+   "name": "Beyza DEMİRBAŞ",
+   "role": "E",
+   "hours": [],
+   "active": true
+  },
+  {
+   "id": "pmwv5aswftcy9",
+   "name": "Nuray BOZTAŞ",
+   "role": "T",
+   "hours": [
+    24,
+    8
+   ],
+   "active": true
+  },
+  {
+   "id": "pmwv5aswfkskm",
+   "name": "Demet YÜZBAŞI",
+   "role": "T",
+   "hours": [
+    24,
+    8
+   ],
+   "active": true
+  },
+  {
+   "id": "pmwv5aswf2or9",
+   "name": "Özcan AKKUŞ",
+   "role": "T",
+   "hours": [
+    24,
+    8
+   ],
+   "active": true
+  },
+  {
+   "id": "pmwv5aswfcnz3",
+   "name": "Filiz KURTARAN",
+   "role": "T",
+   "hours": [
+    24,
+    8
+   ],
+   "active": true
+  },
+  {
+   "id": "pmwv5aswfwoyn",
+   "name": "Selma AKSAL",
+   "role": "T",
+   "hours": [
+    24,
+    8
+   ],
+   "active": true
+  },
+  {
+   "id": "pmwv5aswfgk7k",
+   "name": "Merve ÇINAR",
+   "role": "T",
+   "hours": [
+    24,
+    8
+   ],
+   "active": true
+  },
+  {
+   "id": "pmwv5aswf1pmv",
+   "name": "Emine YİĞİT",
+   "role": "T",
+   "hours": [
+    24,
+    8
+   ],
+   "active": true
+  },
+  {
+   "id": "pmwv5aswf00nn",
+   "name": "Gökler YAKIN",
+   "role": "T",
+   "hours": [],
+   "active": true
+  },
+  {
+   "id": "pmwv5aswf1jcb",
+   "name": "Hüsniye ÇETİNKIRAN",
+   "role": "T",
+   "hours": [
+    24,
+    8
+   ],
+   "active": true
+  },
+  {
+   "id": "pmwv5aswfyyzn",
+   "name": "Abdulsamed AKSİN",
+   "role": "T",
+   "hours": [],
+   "active": false
+  },
+  {
+   "id": "pmwv5aswfzas9",
+   "name": "Gülcan TÜRKMEN",
+   "role": "T",
+   "hours": [
+    24,
+    8
+   ],
+   "active": true
+  },
+  {
+   "id": "pmwv5aswffsyi",
+   "name": "Yunus Emre KOCAMAN",
+   "role": "T",
+   "hours": [
+    8
+   ],
+   "active": true
+  },
+  {
+   "id": "pmwv5aswf3d1a",
+   "name": "Mehmet Sıddık KURCAN",
+   "role": "T",
+   "hours": [
+    24,
+    8
+   ],
+   "active": true
+  },
+  {
+   "id": "pmwv5aswfkrhp",
+   "name": "Meral AVCI",
+   "role": "T",
+   "hours": [
+    24,
+    8
+   ],
+   "active": true
+  },
+  {
+   "id": "pmwv5aswf21kw",
+   "name": "Sipan TANRIVERDİ",
+   "role": "T",
+   "hours": [
+    24,
+    8
+   ],
+   "active": true
+  },
+  {
+   "id": "pmwv5aswfahc6",
+   "name": "Mustafa OKUMUŞ",
+   "role": "T",
+   "hours": [
+    24,
+    8
+   ],
+   "active": true
+  }
+ ],
+ "months": {
+  "2026-12": {
+   "dayType": {},
+   "excuses": {
+    "pmwv5aswftt03": [],
+    "pmwv5aswf61ue": [],
+    "pmwv5aswfqcni": [
+     26
+    ]
+   },
+   "schedule": {
+    "1": {
+     "E24": [
+      "pmwv5aswfcp5m"
+     ],
+     "E14": [
+      "pmwv5aswfj47y"
+     ],
+     "E8": [],
+     "T24": [
+      "pmwv5aswfgk7k"
+     ],
+     "T8": []
+    },
+    "2": {
+     "E24": [
+      "pmwv5aswfb76j"
+     ],
+     "E14": [
+      "pmwv5aswfys85"
+     ],
+     "E8": [],
+     "T24": [
+      "pmwv5aswfcnz3"
+     ],
+     "T8": []
+    },
+    "3": {
+     "E24": [
+      "pmwv5aswfj47y"
+     ],
+     "E14": [
+      "pmwv5aswfuzij"
+     ],
+     "E8": [],
+     "T24": [
+      "pmwv5aswfkskm"
+     ],
+     "T8": []
+    },
+    "4": {
+     "E24": [
+      "pmwv5aswfgw6x"
+     ],
+     "E14": [
+      "pmwv5aswfsyso"
+     ],
+     "E8": [],
+     "T24": [
+      "pmwv5aswf2or9"
+     ],
+     "T8": []
+    },
+    "5": {
+     "E24": [
+      "pmwv5aswftipy"
+     ],
+     "E14": [
+      "pmwv5aswf8ma1"
+     ],
+     "E8": [
+      "pmwv5aswfwy6w"
+     ],
+     "T24": [
+      "pmwv5aswfzas9"
+     ],
+     "T8": [
+      "pmwv5aswfwoyn",
+      "pmwv5aswf1jcb",
+      "pmwv5aswffsyi"
+     ]
+    },
+    "6": {
+     "E24": [
+      "pmwv5aswfcp5m"
+     ],
+     "E14": [
+      "pmwv5aswfj746"
+     ],
+     "E8": [
+      "pmwv5aswfuzij"
+     ],
+     "T24": [
+      "pmwv5aswfahc6"
+     ],
+     "T8": [
+      "pmwv5aswfkrhp",
+      "pmwv5aswf1pmv",
+      "pmwv5aswf21kw"
+     ]
+    },
+    "7": {
+     "E24": [
+      "pmwv5aswfzu94"
+     ],
+     "E14": [
+      "pmwv5aswfwy6w"
+     ],
+     "E8": [],
+     "T24": [
+      "pmwv5aswfgk7k"
+     ],
+     "T8": []
+    },
+    "8": {
+     "E24": [
+      "pmwv5aswf8ma1"
+     ],
+     "E14": [
+      "pmwv5aswfgw6x"
+     ],
+     "E8": [],
+     "T24": [
+      "pmwv5aswftcy9"
+     ],
+     "T8": []
+    },
+    "9": {
+     "E24": [
+      "pmwv5aswfk5xq"
+     ],
+     "E14": [
+      "pmwv5aswfsyso"
+     ],
+     "E8": [],
+     "T24": [
+      "pmwv5aswf2or9"
+     ],
+     "T8": []
+    },
+    "10": {
+     "E24": [
+      "pmwv5aswfvcmq"
+     ],
+     "E14": [
+      "pmwv5aswfl2sp"
+     ],
+     "E8": [],
+     "T24": [
+      "pmwv5aswf3d1a"
+     ],
+     "T8": []
+    },
+    "11": {
+     "E24": [
+      "pmwv5aswfys85"
+     ],
+     "E14": [
+      "pmwv5aswfb76j"
+     ],
+     "E8": [],
+     "T24": [
+      "pmwv5aswfwoyn"
+     ],
+     "T8": []
+    },
+    "12": {
+     "E24": [
+      "pmwv5aswfsyso"
+     ],
+     "E14": [
+      "pmwv5aswfk5xq"
+     ],
+     "E8": [
+      "pmwv5aswf8ma1"
+     ],
+     "T24": [
+      "pmwv5aswf1jcb"
+     ],
+     "T8": [
+      "pmwv5aswfahc6",
+      "pmwv5aswfcnz3",
+      "pmwv5aswftcy9"
+     ]
+    },
+    "13": {
+     "E24": [
+      "pmwv5aswf9am3"
+     ],
+     "E14": [
+      "pmwv5aswftipy"
+     ],
+     "E8": [
+      "pmwv5aswfuzij"
+     ],
+     "T24": [
+      "pmwv5aswfkrhp"
+     ],
+     "T8": [
+      "pmwv5aswfahc6",
+      "pmwv5aswfcnz3",
+      "pmwv5aswffsyi"
+     ]
+    },
+    "14": {
+     "E24": [
+      "pmwv5aswfj47y"
+     ],
+     "E14": [
+      "pmwv5aswfj746"
+     ],
+     "E8": [],
+     "T24": [
+      "pmwv5aswftcy9"
+     ],
+     "T8": []
+    },
+    "15": {
+     "E24": [
+      "pmwv5aswftt03"
+     ],
+     "E14": [
+      "pmwv5aswfsyso"
+     ],
+     "E8": [],
+     "T24": [
+      "pmwv5aswfkrhp"
+     ],
+     "T8": []
+    },
+    "16": {
+     "E24": [
+      "pmwv5aswfb76j"
+     ],
+     "E14": [
+      "pmwv5aswfuzij"
+     ],
+     "E8": [],
+     "T24": [
+      "pmwv5aswf1jcb"
+     ],
+     "T8": []
+    },
+    "17": {
+     "E24": [
+      "pmwv5aswf8ma1"
+     ],
+     "E14": [
+      "pmwv5aswfl2sp"
+     ],
+     "E8": [],
+     "T24": [
+      "pmwv5aswfwoyn"
+     ],
+     "T8": []
+    },
+    "18": {
+     "E24": [
+      "pmwv5aswfvcmq"
+     ],
+     "E14": [
+      "pmwv5aswfzu94"
+     ],
+     "E8": [],
+     "T24": [
+      "pmwv5aswftcy9"
+     ],
+     "T8": []
+    },
+    "19": {
+     "E24": [
+      "pmwv5aswfzu94"
+     ],
+     "E14": [
+      "pmwv5aswfwy6w"
+     ],
+     "E8": [
+      "pmwv5aswfj47y"
+     ],
+     "T24": [
+      "pmwv5aswf1pmv"
+     ],
+     "T8": [
+      "pmwv5aswf2or9",
+      "pmwv5aswf21kw",
+      "pmwv5aswfzas9"
+     ]
+    },
+    "20": {
+     "E24": [
+      "pmwv5aswfj746"
+     ],
+     "E14": [
+      "pmwv5aswftt03"
+     ],
+     "E8": [
+      "pmwv5aswfl2sp"
+     ],
+     "T24": [
+      "pmwv5aswfkskm"
+     ],
+     "T8": [
+      "pmwv5aswf21kw",
+      "pmwv5aswfzas9",
+      "pmwv5aswffsyi"
+     ]
+    },
+    "21": {
+     "E24": [
+      "pmwv5aswfzu94"
+     ],
+     "E14": [
+      "pmwv5aswfvcmq"
+     ],
+     "E8": [],
+     "T24": [
+      "pmwv5aswfkrhp"
+     ],
+     "T8": []
+    },
+    "22": {
+     "E24": [
+      "pmwv5aswftipy"
+     ],
+     "E14": [
+      "pmwv5aswfwy6w"
+     ],
+     "E8": [],
+     "T24": [
+      "pmwv5aswf1pmv"
+     ],
+     "T8": []
+    },
+    "23": {
+     "E24": [
+      "pmwv5aswfys85"
+     ],
+     "E14": [
+      "pmwv5aswfj47y"
+     ],
+     "E8": [],
+     "T24": [
+      "pmwv5aswfkskm"
+     ],
+     "T8": []
+    },
+    "24": {
+     "E24": [
+      "pmwv5aswfl2sp"
+     ],
+     "E14": [
+      "pmwv5aswfvcmq"
+     ],
+     "E8": [],
+     "T24": [
+      "pmwv5aswf2or9"
+     ],
+     "T8": []
+    },
+    "25": {
+     "E24": [
+      "pmwv5aswftt03"
+     ],
+     "E14": [
+      "pmwv5aswfcp5m"
+     ],
+     "E8": [],
+     "T24": [
+      "pmwv5aswfahc6"
+     ],
+     "T8": []
+    },
+    "26": {
+     "E24": [
+      "pmwv5aswfb76j"
+     ],
+     "E14": [
+      "pmwv5aswfuzij"
+     ],
+     "E8": [
+      "pmwv5aswfgw6x"
+     ],
+     "T24": [
+      "pmwv5aswfcnz3"
+     ],
+     "T8": [
+      "pmwv5aswfkskm",
+      "pmwv5aswfgk7k",
+      "pmwv5aswf3d1a"
+     ]
+    },
+    "27": {
+     "E24": [
+      "pmwv5aswfgw6x"
+     ],
+     "E14": [
+      "pmwv5aswf9am3"
+     ],
+     "E8": [
+      "pmwv5aswfwy6w"
+     ],
+     "T24": [
+      "pmwv5aswfgk7k"
+     ],
+     "T8": [
+      "pmwv5aswfwoyn",
+      "pmwv5aswf3d1a",
+      "pmwv5aswffsyi"
+     ]
+    },
+    "28": {
+     "E24": [
+      "pmwv5aswfl2sp"
+     ],
+     "E14": [
+      "pmwv5aswfys85"
+     ],
+     "E8": [],
+     "T24": [
+      "pmwv5aswf1jcb"
+     ],
+     "T8": []
+    },
+    "29": {
+     "E24": [
+      "pmwv5aswfcp5m"
+     ],
+     "E14": [
+      "pmwv5aswfys85"
+     ],
+     "E8": [],
+     "T24": [
+      "pmwv5aswf3d1a"
+     ],
+     "T8": []
+    },
+    "30": {
+     "E24": [
+      "pmwv5aswfl2sp"
+     ],
+     "E14": [
+      "pmwv5aswfwy6w"
+     ],
+     "E8": [],
+     "T24": [
+      "pmwv5aswf21kw"
+     ],
+     "T8": []
+    },
+    "31": {
+     "E24": [
+      "pmwv5aswfk5xq"
+     ],
+     "E14": [
+      "pmwv5aswfj746"
+     ],
+     "E8": [],
+     "T24": [
+      "pmwv5aswf1pmv"
+     ],
+     "T8": []
+    },
+    "32": {
+     "E24": [
+      "pmwv5aswf9am3"
+     ],
+     "E14": [
+      "pmwv5aswfvcmq"
+     ],
+     "E8": [
+      "pmwv5aswftipy"
+     ],
+     "T24": [
+      "pmwv5aswf1jcb"
+     ],
+     "T8": [
+      "pmwv5aswffsyi",
+      "pmwv5aswf21kw",
+      "pmwv5aswfzas9"
+     ]
+    }
+   },
+   "locks": {
+    "1|E24|0": true,
+    "1|E14|0": true,
+    "1|T24|0": true,
+    "2|E24|0": true,
+    "2|E14|0": true,
+    "2|T24|0": true,
+    "3|E24|0": true,
+    "3|E14|0": true,
+    "3|T24|0": true,
+    "4|E24|0": true,
+    "4|E14|0": true,
+    "4|T24|0": true,
+    "5|E24|0": true,
+    "5|E14|0": true,
+    "5|E8|0": true,
+    "5|T24|0": true,
+    "5|T8|0": true,
+    "5|T8|1": true,
+    "5|T8|2": true,
+    "6|E24|0": true,
+    "6|E14|0": true,
+    "6|E8|0": true,
+    "6|T24|0": true,
+    "6|T8|0": true,
+    "6|T8|1": true,
+    "6|T8|2": true,
+    "7|E24|0": true,
+    "7|E14|0": true,
+    "7|T24|0": true,
+    "8|E24|0": true,
+    "8|E14|0": true,
+    "8|T24|0": true,
+    "9|E24|0": true,
+    "9|E14|0": true,
+    "9|T24|0": true,
+    "10|E24|0": true,
+    "10|E14|0": true,
+    "10|T24|0": true,
+    "11|E24|0": true,
+    "11|E14|0": true,
+    "11|T24|0": true,
+    "12|E24|0": true,
+    "12|E14|0": true,
+    "12|E8|0": true,
+    "12|T24|0": true,
+    "12|T8|0": true,
+    "12|T8|1": true,
+    "12|T8|2": true,
+    "13|E24|0": true,
+    "13|E14|0": true,
+    "13|E8|0": true,
+    "13|T24|0": true,
+    "13|T8|0": true,
+    "13|T8|1": true,
+    "13|T8|2": true,
+    "14|E24|0": true,
+    "14|E14|0": true,
+    "14|T24|0": true,
+    "15|E24|0": true,
+    "15|E14|0": true,
+    "15|T24|0": true,
+    "16|E24|0": true,
+    "16|E14|0": true,
+    "16|T24|0": true,
+    "17|E24|0": true,
+    "17|E14|0": true,
+    "17|T24|0": true,
+    "18|E24|0": true,
+    "18|E14|0": true,
+    "18|T24|0": true,
+    "19|E24|0": true,
+    "19|E14|0": true,
+    "19|E8|0": true,
+    "19|T24|0": true,
+    "19|T8|0": true,
+    "19|T8|1": true,
+    "19|T8|2": true,
+    "20|E24|0": true,
+    "20|E14|0": true,
+    "20|E8|0": true,
+    "20|T24|0": true,
+    "20|T8|0": true,
+    "20|T8|1": true,
+    "20|T8|2": true,
+    "21|E24|0": true,
+    "21|E14|0": true,
+    "21|T24|0": true,
+    "22|E24|0": true,
+    "22|E14|0": true,
+    "22|T24|0": true,
+    "23|E24|0": true,
+    "23|E14|0": true,
+    "23|T24|0": true,
+    "24|E24|0": true,
+    "24|E14|0": true,
+    "24|T24|0": true,
+    "25|E24|0": true,
+    "25|E14|0": true,
+    "25|T24|0": true,
+    "26|E24|0": true,
+    "26|E14|0": true,
+    "26|E8|0": true,
+    "26|T24|0": true,
+    "26|T8|0": true,
+    "26|T8|1": true,
+    "26|T8|2": true,
+    "27|E24|0": true,
+    "27|E14|0": true,
+    "27|E8|0": true,
+    "27|T24|0": true,
+    "27|T8|0": true,
+    "27|T8|1": true,
+    "27|T8|2": true,
+    "28|E24|0": true,
+    "28|E14|0": true,
+    "28|T24|0": true,
+    "29|E24|0": true,
+    "29|E14|0": true,
+    "29|T24|0": true,
+    "30|E24|0": true,
+    "30|E14|0": true,
+    "30|T24|0": true,
+    "31|E24|0": true,
+    "31|E14|0": true,
+    "31|T24|0": true,
+    "32|E24|0": true,
+    "32|E14|0": true,
+    "32|E8|0": true,
+    "32|T24|0": true,
+    "32|T8|0": true,
+    "32|T8|1": true,
+    "32|T8|2": true
+   },
+   "approved": true,
+   "extra": {},
+   "skip": {},
+   "extOff": false,
+   "gap": {
+    "1": {
+     "E24": [
+      "pmwv5aswfcp5m"
+     ],
+     "E14": [
+      "pmwv5aswfj47y"
+     ],
+     "E8": [],
+     "T24": [
+      "pmwv5aswfgk7k"
+     ],
+     "T8": []
+    },
+    "2": {
+     "E24": [
+      "pmwv5aswfb76j"
+     ],
+     "E14": [
+      "pmwv5aswfys85"
+     ],
+     "E8": [],
+     "T24": [
+      "pmwv5aswfcnz3"
+     ],
+     "T8": []
+    },
+    "3": {
+     "E24": [
+      "pmwv5aswfj47y"
+     ],
+     "E14": [
+      "pmwv5aswfuzij"
+     ],
+     "E8": [],
+     "T24": [
+      "pmwv5aswfkskm"
+     ],
+     "T8": []
+    },
+    "4": {
+     "E24": [
+      "pmwv5aswfgw6x"
+     ],
+     "E14": [
+      "pmwv5aswfsyso"
+     ],
+     "E8": [],
+     "T24": [
+      "pmwv5aswf2or9"
+     ],
+     "T8": []
+    },
+    "5": {
+     "E24": [
+      "pmwv5aswftipy"
+     ],
+     "E14": [
+      "pmwv5aswf8ma1"
+     ],
+     "E8": [
+      "pmwv5aswfwy6w"
+     ],
+     "T24": [
+      "pmwv5aswfzas9"
+     ],
+     "T8": [
+      "pmwv5aswfwoyn",
+      "pmwv5aswf1jcb",
+      "pmwv5aswffsyi"
+     ]
+    },
+    "6": {
+     "E24": [
+      "pmwv5aswfcp5m"
+     ],
+     "E14": [
+      "pmwv5aswfj746"
+     ],
+     "E8": [
+      "pmwv5aswfuzij"
+     ],
+     "T24": [
+      "pmwv5aswfahc6"
+     ],
+     "T8": [
+      "pmwv5aswfkrhp",
+      "pmwv5aswf1pmv",
+      "pmwv5aswf21kw"
+     ]
+    },
+    "7": {
+     "E24": [
+      "pmwv5aswfzu94"
+     ],
+     "E14": [
+      "pmwv5aswfwy6w"
+     ],
+     "E8": [],
+     "T24": [
+      "pmwv5aswfgk7k"
+     ],
+     "T8": []
+    },
+    "8": {
+     "E24": [
+      "pmwv5aswf8ma1"
+     ],
+     "E14": [
+      "pmwv5aswfgw6x"
+     ],
+     "E8": [],
+     "T24": [
+      "pmwv5aswftcy9"
+     ],
+     "T8": []
+    },
+    "9": {
+     "E24": [
+      "pmwv5aswfk5xq"
+     ],
+     "E14": [
+      "pmwv5aswfsyso"
+     ],
+     "E8": [],
+     "T24": [
+      "pmwv5aswf2or9"
+     ],
+     "T8": []
+    },
+    "10": {
+     "E24": [
+      "pmwv5aswfvcmq"
+     ],
+     "E14": [
+      "pmwv5aswfl2sp"
+     ],
+     "E8": [],
+     "T24": [
+      "pmwv5aswf3d1a"
+     ],
+     "T8": []
+    },
+    "11": {
+     "E24": [
+      "pmwv5aswfys85"
+     ],
+     "E14": [
+      "pmwv5aswfb76j"
+     ],
+     "E8": [],
+     "T24": [
+      "pmwv5aswfwoyn"
+     ],
+     "T8": []
+    },
+    "12": {
+     "E24": [
+      "pmwv5aswfsyso"
+     ],
+     "E14": [
+      "pmwv5aswfk5xq"
+     ],
+     "E8": [
+      "pmwv5aswf8ma1"
+     ],
+     "T24": [
+      "pmwv5aswf1jcb"
+     ],
+     "T8": [
+      "pmwv5aswfahc6",
+      "pmwv5aswfcnz3",
+      "pmwv5aswftcy9"
+     ]
+    },
+    "13": {
+     "E24": [
+      "pmwv5aswf9am3"
+     ],
+     "E14": [
+      "pmwv5aswftipy"
+     ],
+     "E8": [
+      "pmwv5aswfuzij"
+     ],
+     "T24": [
+      "pmwv5aswfkrhp"
+     ],
+     "T8": [
+      "pmwv5aswfahc6",
+      "pmwv5aswfcnz3",
+      "pmwv5aswffsyi"
+     ]
+    },
+    "14": {
+     "E24": [
+      "pmwv5aswfj47y"
+     ],
+     "E14": [
+      "pmwv5aswfj746"
+     ],
+     "E8": [],
+     "T24": [
+      "pmwv5aswftcy9"
+     ],
+     "T8": []
+    },
+    "15": {
+     "E24": [
+      "pmwv5aswftt03"
+     ],
+     "E14": [
+      "pmwv5aswfsyso"
+     ],
+     "E8": [],
+     "T24": [
+      "pmwv5aswfkrhp"
+     ],
+     "T8": []
+    },
+    "16": {
+     "E24": [
+      "pmwv5aswfb76j"
+     ],
+     "E14": [
+      "pmwv5aswfuzij"
+     ],
+     "E8": [],
+     "T24": [
+      "pmwv5aswf1jcb"
+     ],
+     "T8": []
+    },
+    "17": {
+     "E24": [
+      "pmwv5aswf8ma1"
+     ],
+     "E14": [
+      "pmwv5aswfl2sp"
+     ],
+     "E8": [],
+     "T24": [
+      "pmwv5aswfwoyn"
+     ],
+     "T8": []
+    },
+    "18": {
+     "E24": [
+      "pmwv5aswfvcmq"
+     ],
+     "E14": [
+      "pmwv5aswfzu94"
+     ],
+     "E8": [],
+     "T24": [
+      "pmwv5aswftcy9"
+     ],
+     "T8": []
+    },
+    "19": {
+     "E24": [
+      "pmwv5aswfzu94"
+     ],
+     "E14": [
+      "pmwv5aswfwy6w"
+     ],
+     "E8": [
+      "pmwv5aswfj47y"
+     ],
+     "T24": [
+      "pmwv5aswf1pmv"
+     ],
+     "T8": [
+      "pmwv5aswf2or9",
+      "pmwv5aswf21kw",
+      "pmwv5aswfzas9"
+     ]
+    },
+    "20": {
+     "E24": [
+      "pmwv5aswfj746"
+     ],
+     "E14": [
+      "pmwv5aswftt03"
+     ],
+     "E8": [
+      "pmwv5aswfl2sp"
+     ],
+     "T24": [
+      "pmwv5aswfkskm"
+     ],
+     "T8": [
+      "pmwv5aswf21kw",
+      "pmwv5aswfzas9",
+      "pmwv5aswffsyi"
+     ]
+    },
+    "21": {
+     "E24": [
+      "pmwv5aswfzu94"
+     ],
+     "E14": [
+      "pmwv5aswfvcmq"
+     ],
+     "E8": [],
+     "T24": [
+      "pmwv5aswfkrhp"
+     ],
+     "T8": []
+    },
+    "22": {
+     "E24": [
+      "pmwv5aswftipy"
+     ],
+     "E14": [
+      "pmwv5aswfwy6w"
+     ],
+     "E8": [],
+     "T24": [
+      "pmwv5aswf1pmv"
+     ],
+     "T8": []
+    },
+    "23": {
+     "E24": [
+      "pmwv5aswfys85"
+     ],
+     "E14": [
+      "pmwv5aswfj47y"
+     ],
+     "E8": [],
+     "T24": [
+      "pmwv5aswfkskm"
+     ],
+     "T8": []
+    },
+    "24": {
+     "E24": [
+      "pmwv5aswfl2sp"
+     ],
+     "E14": [
+      "pmwv5aswfvcmq"
+     ],
+     "E8": [],
+     "T24": [
+      "pmwv5aswf2or9"
+     ],
+     "T8": []
+    },
+    "25": {
+     "E24": [
+      "pmwv5aswftt03"
+     ],
+     "E14": [
+      "pmwv5aswfcp5m"
+     ],
+     "E8": [],
+     "T24": [
+      "pmwv5aswfahc6"
+     ],
+     "T8": []
+    },
+    "26": {
+     "E24": [
+      "pmwv5aswfb76j"
+     ],
+     "E14": [
+      "pmwv5aswfuzij"
+     ],
+     "E8": [
+      "pmwv5aswfgw6x"
+     ],
+     "T24": [
+      "pmwv5aswfcnz3"
+     ],
+     "T8": [
+      "pmwv5aswfkskm",
+      "pmwv5aswfgk7k",
+      "pmwv5aswf3d1a"
+     ]
+    },
+    "27": {
+     "E24": [
+      "pmwv5aswfgw6x"
+     ],
+     "E14": [
+      "pmwv5aswf9am3"
+     ],
+     "E8": [
+      "pmwv5aswfwy6w"
+     ],
+     "T24": [
+      "pmwv5aswfgk7k"
+     ],
+     "T8": [
+      "pmwv5aswfwoyn",
+      "pmwv5aswf3d1a",
+      "pmwv5aswffsyi"
+     ]
+    },
+    "28": {
+     "E24": [
+      "pmwv5aswfl2sp"
+     ],
+     "E14": [
+      "pmwv5aswfys85"
+     ],
+     "E8": [],
+     "T24": [
+      "pmwv5aswf1jcb"
+     ],
+     "T8": []
+    },
+    "29": {
+     "E24": [
+      "pmwv5aswfcp5m"
+     ],
+     "E14": [
+      "pmwv5aswfys85"
+     ],
+     "E8": [],
+     "T24": [
+      "pmwv5aswf3d1a"
+     ],
+     "T8": []
+    },
+    "30": {
+     "E24": [
+      "pmwv5aswfl2sp"
+     ],
+     "E14": [
+      "pmwv5aswfwy6w"
+     ],
+     "E8": [],
+     "T24": [
+      "pmwv5aswf21kw"
+     ],
+     "T8": []
+    },
+    "31": {
+     "E24": [
+      "pmwv5aswfk5xq"
+     ],
+     "E14": [
+      "pmwv5aswfj746"
+     ],
+     "E8": [],
+     "T24": [
+      "pmwv5aswf1pmv"
+     ],
+     "T8": []
+    },
+    "32": {
+     "E24": [
+      "pmwv5aswf9am3"
+     ],
+     "E14": [
+      "pmwv5aswfvcmq"
+     ],
+     "E8": [
+      "pmwv5aswftipy"
+     ],
+     "T24": [
+      "pmwv5aswf1jcb"
+     ],
+     "T8": [
+      "pmwv5aswffsyi",
+      "pmwv5aswf21kw",
+      "pmwv5aswfzas9"
+     ]
+    }
+   },
+   "gapAuto": {
+    "32|T8|0": true,
+    "32|T8|1": true,
+    "32|T8|2": true
+   },
+   "gapWhy": {
+    "32|T8|0": "14 kişi bu nöbet türünü tutabiliyor; 10 tanesi o gün kurallara uygundu (1 nöbetler arası gün kuralına takılıyor, 3 o gün başka nöbette). Bu nöbet dışında ayda 32 puan / 4 nöbeti var, bu nöbetle 40 puana çıkıyor (grup ortalaması ≈ 44.6). Uygun adaylar arasında puanı 1. en düşük olan.",
+    "32|T8|1": "14 kişi bu nöbet türünü tutabiliyor; 10 tanesi o gün kurallara uygundu (1 nöbetler arası gün kuralına takılıyor, 3 o gün başka nöbette). Bu nöbet dışında ayda 32 puan / 4 nöbeti var, bu nöbetle 40 puana çıkıyor (grup ortalaması ≈ 44.6). Uygun adaylar arasında puanı 1. en düşük olan.",
+    "32|T8|2": "14 kişi bu nöbet türünü tutabiliyor; 10 tanesi o gün kurallara uygundu (1 nöbetler arası gün kuralına takılıyor, 3 o gün başka nöbette). Bu nöbet dışında ayda 40 puan / 3 nöbeti var, bu nöbetle 48 puana çıkıyor (grup ortalaması ≈ 44.6). Uygun adaylar arasında puanı 1. en düşük olan."
+   }
+  },
+  "2027-01": {
+   "dayType": {
+    "1": "holiday"
+   },
+   "excuses": {
+    "pmwv5aswfqcni": [
+     1
+    ]
+   },
+   "schedule": null,
+   "locks": {},
+   "approved": false,
+   "extra": {},
+   "skip": {},
+   "extOff": false,
+   "gap": {}
+  },
+  "2027-02": {
+   "dayType": {},
+   "excuses": {},
+   "schedule": null,
+   "locks": {},
+   "approved": false,
+   "extra": {},
+   "skip": {},
+   "extOff": false
+  },
+  "2026-11": {
+   "dayType": {},
+   "excuses": {},
+   "schedule": null,
+   "locks": {},
+   "approved": false,
+   "extra": {},
+   "skip": {},
+   "extOff": false,
+   "gap": {}
+  },
+  "2027-03": {
+   "dayType": {},
+   "extra": {},
+   "skip": {},
+   "ext": 0,
+   "excuses": {},
+   "schedule": null,
+   "locks": {},
+   "approved": false,
+   "extOff": false
+  },
+  "2027-04": {
+   "dayType": {},
+   "extra": {},
+   "skip": {},
+   "ext": 0,
+   "excuses": {},
+   "schedule": null,
+   "locks": {},
+   "approved": false,
+   "extOff": false
+  },
+  "2027-05": {
+   "dayType": {},
+   "extra": {},
+   "skip": {},
+   "ext": 0,
+   "excuses": {},
+   "schedule": null,
+   "locks": {},
+   "approved": false,
+   "extOff": false
+  },
+  "2027-06": {
+   "dayType": {},
+   "extra": {},
+   "skip": {},
+   "ext": 0,
+   "excuses": {},
+   "schedule": null,
+   "locks": {},
+   "approved": false,
+   "extOff": false
+  },
+  "2026-10": {
+   "dayType": {},
+   "extra": {},
+   "skip": {},
+   "ext": 0,
+   "excuses": {},
+   "schedule": null,
+   "locks": {},
+   "approved": false,
+   "extOff": false,
+   "gap": {}
+  }
+ },
+ "carry": {},
+ "prevDays": {},
+ "prevAdj": {},
+ "yearStart": {}
+}
