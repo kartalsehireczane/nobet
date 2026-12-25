@@ -2,7 +2,7 @@
 <html lang="tr"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
 
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Kartal Şehir Hastanesi Nöbet Programı v1.13</title>
+<title>Kartal Şehir Hastanesi Nöbet Programı v1.14</title>
 <style>
   :root {
     --bg: #8d9bb0; --card: #bac6d6; --line: #55657b; --text: #070d14; --muted: #28343f;
@@ -216,7 +216,7 @@
   </div>
   <span id="saveStatus"></span>
   <div id="signR">
-    <span class="ver">v1.13</span>
+    <span class="ver">v1.14</span>
     <span class="nm">Bora</span>
   </div>
   <div id="cloudOverlay" style="display:none;position:fixed;inset:0;background:rgba(141,155,176,.95);z-index:50;align-items:center;justify-content:center"><div style="background:#bac6d6;border:1px solid var(--line);border-radius:8px;padding:20px 26px;max-width:420px;text-align:center;line-height:1.5">Veriler buluttan yükleniyor…</div></div>
@@ -513,7 +513,10 @@ function gapReq(earlierH, laterH) {
 const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const personById = id => state.people.find(p => p.id === id);
 const personName = id => { const p = personById(id); return p ? p.name : '(silinmiş kişi)'; };
-const activePeople = role => state.people.filter(p => p.active !== false && (!role || p.role === role));
+// İsimler her listede Türkçe alfabeye göre A'dan Z'ye (kayıtlı veri sırası değişmez)
+const byName = (a, b) => String(a.name).localeCompare(String(b.name), 'tr', { sensitivity: 'base' });
+const byNameId = (a, b) => personName(a).localeCompare(personName(b), 'tr', { sensitivity: 'base' });
+const activePeople = role => state.people.filter(p => p.active !== false && (!role || p.role === role)).sort(byName);
 // Denge muafiyeti: o ay kişinin eksik/fazlası sonraki aya taşınmaz, o ay kabul aralığı uygulanmaz
 const isExempt = (k, pid) => !!(state.months[k] && state.months[k].exempt && state.months[k].exempt[pid]);
 // Gizli aylık saat sınırı: kişiye o ay en fazla bu kadar saat nöbet yazılır. Sadece "Tatiller, Mazeretler ve İstekler"
@@ -1403,7 +1406,7 @@ function renderPeople() {
     </div><div class="card">`;
   h += '<div class="duo">';
   for (const role of ['E', 'T']) {
-    const list = state.people.filter(p => p.role === role);
+    const list = state.people.filter(p => p.role === role).sort(byName);
     h += `<div class="duocol"><h3>${ROLES[role]}lar (${list.filter(p => p.active !== false).length} aktif)</h3>`;
     if (!list.length) { h += '<p class="hint">Henüz kimse eklenmedi.</p></div>'; continue; }
     h += `<table><tr><th class="name">Ad Soyad</th>${ROLE_HOURS[role].map(x => `<th>${x} saat</th>`).join('')}<th>Aktif</th><th></th></tr>`;
@@ -1714,9 +1717,9 @@ function renderPrevAdj(k) {
   if (adjStart() && k < adjStart()) return h + `<p class="badge warn">${monthTitle(k)} için bu kural uygulanmıyor; önceki ay dikkate alınmaz.</p></div>`;
   h += `<p class="hint"><b>Denge muafiyeti:</b> Geçen ay gerçek bir mazereti olan (ör. uzun süreli, nöbete engel olacak bir rahatsızlığı olan) kişiye bu ay eksiği için fazla nöbet yazılmasın istiyorsanız "Denge muafiyeti ver" deyin. Mazeret takası borçları muafiyetten etkilenmez.</p>`;
   const exBtn = pid => `<button class="mini ${isExempt(pk, pid) ? 'on' : ''}" onclick="toggleExempt('${pid}','${pk}')">${isExempt(pk, pid) ? 'Muaf ✓ (kaldır)' : 'Denge muafiyeti ver'}</button>`;
-  const exIds = Object.keys((pmon && pmon.exempt) || {}).filter(id => pmon.exempt[id] && personById(id));
+  const exIds = Object.keys((pmon && pmon.exempt) || {}).filter(id => pmon.exempt[id] && personById(id)).sort(byNameId);
   if (fromApp) {
-    const ids = Object.keys(adj);
+    const ids = Object.keys(adj).sort(byNameId);
     h += '<p class="badge ok">' + (pmon.approved ? 'Önceki ay programda onaylı' : '⚠ Önceki ay onaylanmamış; taslak çizelgeden') + '; düzeltmeler otomatik hesaplandı.</p>';
     h += ids.length ? `<table style="margin-top:8px"><tr><th class="name">Kişi</th><th>Geçen aydan gelen fark ve bu ayki etkisi</th><th></th></tr>${ids.map(id => `<tr><td class="name">${esc(personName(id))}</td><td style="text-align:left">${fmtAdj(adj[id])}</td><td>${(adj[id].pts || adj[id].cnt || adj[id].c24) && !(adj[id].sw && adj[id].sw.length) ? exBtn(id) : ''}</td></tr>`).join('')}</table>`
       : '<p class="hint">Önceki ay herkes kabul aralığındaydı; düzeltme yok.</p>';
@@ -1852,7 +1855,7 @@ function renderStats(k) {
   const swNet = {}; for (const s of swapsOf(k)) { swNet[s.to] = (swNet[s.to] || []).concat('+1 (' + personName(s.from) + ' yerine)'); swNet[s.from] = (swNet[s.from] || []).concat('−1 (' + personName(s.to) + ' tuttu)'); }
   const now = new Date(); const hasSch = !!(mo.schedule && Object.keys(mo.schedule).length);
   let h = `<div class="card noprint" id="sumCard"><h2>Özet</h2>
-    <div class="printonly"><h2 style="margin:0 0 1mm;font-size:17px">Kartal Şehir Hastanesi – ${monthTitle(k)} Nöbet Dağılım Özeti <span style="font-size:11px;font-weight:400">v1.13</span></h2>
+    <div class="printonly"><h2 style="margin:0 0 1mm;font-size:17px">Kartal Şehir Hastanesi – ${monthTitle(k)} Nöbet Dağılım Özeti <span style="font-size:11px;font-weight:400">v1.14</span></h2>
     <p class="hint">${mo.approved ? 'Onaylı çizelge' : 'Taslak çizelge'} · Hazırlanma: ${now.toLocaleDateString('tr-TR')} ${nowHM()}. Aşağıdaki tablo her kişinin bu ay aldığı nöbet sayılarını, hakediş puanını, hafta sonu/tatil nöbetlerini ve yıl boyunca Perşembe–Pazar 24 saat dağılımını gösterir.</p></div>
     ${(() => { if (parseKey(k)[1] !== 1) return '';
       if (!covOf(k)) return '<p class="hint"><b>1 Ocak:</b> önceden yazılmadığı için bu çizelgede planlandı ve puantaja dahil.</p>';
@@ -2322,7 +2325,7 @@ function gapWhy(k, d, t, i, auto) {
   const ok = cand.filter(c => !c.hard.length); const no = cand.filter(c => c.hard.length);
   const L = [];
   L.push(`${cand.length} kişi bu nöbet türünü tutabiliyor; ${ok.length} tanesi o gün kurallara uygundu.`);
-  const grp = (c, lbl, f) => { const xs = no.filter(x => x.hard.some(hh => hh.c === c)); if (xs.length) L.push(`• ${lbl}: ${xs.map(f || (x => gN(x))).join(', ')}`); };
+  const grp = (c, lbl, f) => { const xs = no.filter(x => x.hard.some(hh => hh.c === c)).sort((a, b) => byName(a.p, b.p)); if (xs.length) L.push(`• ${lbl}: ${xs.map(f || (x => gN(x))).join(', ')}`); };
   grp('exc', 'Mazeretli olduğu için yazılamadı'); grp('same', 'O gün başka nöbette'); grp('gap', 'Nöbetler arası gün kuralına takıldı', x => `${gN(x)} (${x.hard.filter(hh => hh.c === 'gap').map(hh => hh.ref).join(', ')})`); grp('cap', 'Aylık saat sınırı dolu');
   const yr = e.yc ? ` Bu yıl ${CAT_LABEL[e.yc.c]} 24 saat sayısı: ${e.yc.v} → ${e.yc.v + 1}.` : '';
   L.push(`Seçilen ${gN(e)}: bu nöbetten önce ${gStat(e)}. Bu nöbetle ${e.totAfter} nöbet${e.pf ? '' : ' / ' + e.after + ' puan'} olur (+${e.slotP} puan). Ayda mazeretsiz günü: ${e.availDays}${cx.multi ? ', boş yeri olan ve kurallara uyan kalan günü: ' + e.freeDays : ''}.${yr}` + (e.req ? ' Bu gün için isteği vardı.' : '') + (e.rules.length ? ' Not: ' + e.rules.map(r => r.x).join('; ') + '.' : '') + (e.warn.length ? ' Uyarı: ' + e.warn.join('; ') + '.' : ''));
@@ -2387,7 +2390,7 @@ function printGapWhy() {
     .sort((a, b) => { const [d1, t1, i1] = a.split('|'), [d2, t2, i2] = b.split('|'); return (+d1 - +d2) || (TYPES.indexOf(t1) - TYPES.indexOf(t2)) || (+i1 - +i2); });
   if (!keys.length) { alert('Yazdırılacak gerekçe yok. Önce "Boşlukların hepsini otomatik doldur" deyin ya da öneri listesinden isim seçin.'); return; }
   const now = new Date();
-  let h = `<h1>Kartal Şehir Hastanesi – ${monthTitle(k)} Nöbet Açıklamaları <span style="font-size:10px;font-weight:400">v1.13</span></h1>
+  let h = `<h1>Kartal Şehir Hastanesi – ${monthTitle(k)} Nöbet Açıklamaları <span style="font-size:10px;font-weight:400">v1.14</span></h1>
     <p class="meta">Hazırlanma: ${now.toLocaleDateString('tr-TR')} ${nowHM()}<br>
     Değerlendirme ölçütleri (öncelik sırasıyla): mazeret, nöbetler arası gün ve kadro kuralları; istekler; nöbet sayısı aralığı, aynı hafta sonu iki gün yazılmaması, herkes bir almadan ikinci Per/Cum/Cmt/Paz 24 saat yazılmaması, puan ve 24 saat aralığı; kişinin geçen ay dahil hedefine göre eksiği (nöbet ve puan eşit önemde); ayın kalanında müsait günü az olanın önceliği.</p>`;
   for (const x of keys) { const [d, t, i] = x.split('|');
@@ -2396,7 +2399,7 @@ function printGapWhy() {
       .replace(/Bu gün tek başına değerlendirilince öne çıkan adaylar vardı; motor ayın tamamını birlikte dengeleyerek şu kişiyi seçti: ([^\n]*)\./, 'Bu gün tek başına değerlendirilince öne çıkan adaylar vardı; ayın tamamı birlikte dengelenince $1 yazıldı:');
     h += `<div class="gw"><h3>${fmtDay(k, +d)} ${DAYS[weekdayOf(y, m, +d)]} – ${typeLabel(t)} → ${esc(personName(g[d][t][i]))}</h3><div>${esc(txt).replace(/\n/g, '<br>')}</div></div>`; }
   document.getElementById('gapPrint').innerHTML = h;
-  _printTitle = monthTitle(k) + ' Nöbet Açıklamaları - Kartal Şehir Hastanesi v1.13';
+  _printTitle = monthTitle(k) + ' Nöbet Açıklamaları - Kartal Şehir Hastanesi v1.14';
   document.body.classList.add('pgap');
   window.print();
   setTimeout(() => document.body.classList.remove('pgap'), 500);
@@ -2545,7 +2548,7 @@ function renderGap() {
       h += ok.map((x, j) => { const tip = [gStat(x), `mazeretsiz gün ${x.availDays}` + (x.multi ? `, kalan müsait gün ${x.freeDays}` : '')].concat(x.rules.map(r => r.x), x.warn).join(' • ');
         return `<span class="chip ${x.rules.length || x.warn.length ? 'warn' : 'ok'}" title="${esc(tip)}" onclick="pickGap(${s.d},'${s.t}',${s.i},'${x.p.id}')">${j === 0 ? '<b>1.</b> ' : ''}${esc(x.p.name)}${x.req ? ' ✓istek' : ''} <small>(${x.pts}/${x.total})</small>${x.rules.length || x.warn.length ? ' ⚠' : ''}</span>`; }).join('');
       if (ok.length > 1) h += `<details style="margin-top:4px"><summary class="sub" style="cursor:pointer">Neden bu sıra?</summary><div class="sub" style="line-height:1.5;margin:4px 0 0 14px">${[`<b>${esc(gN(ok[0]))}</b> öne çıkıyor: ${esc(gStat(ok[0]))}; ayda mazeretsiz günü ${ok[0].availDays}${ok[0].multi ? ', kalan müsait günü ' + ok[0].freeDays : ''}.`].concat(ok.slice(1, 5).map(b => `• ${esc(gN(b))} yerine ${esc(gN(ok[0]))}: ${esc(gapReason(ok[0], b))}`)).join('<br>')}</div></details>`;
-      if (no.length) h += `<details style="margin-top:4px"><summary class="sub" style="cursor:pointer">Yazılamayacaklar (${no.length}) ve nedenleri</summary><ul style="margin:4px 0">${no.map(x => `<li><b>${esc(x.p.name)}</b>: ${esc(x.hard.map(hh => hh.x).join('; '))}</li>`).join('')}</ul></details>`;
+      if (no.length) h += `<details style="margin-top:4px"><summary class="sub" style="cursor:pointer">Yazılamayacaklar (${no.length}) ve nedenleri</summary><ul style="margin:4px 0">${no.slice().sort((a, b) => byName(a.p, b.p)).map(x => `<li><b>${esc(x.p.name)}</b>: ${esc(x.hard.map(hh => hh.x).join('; '))}</li>`).join('')}</ul></details>`;
       h += '</div>';
     }
   }
@@ -2829,7 +2832,7 @@ function cancelImport() { importPreview = null; render(); }
 function exportPeople() {
   if (!state.people.length) { alert('Listede kimse yok.'); return; }
   const rows = [[{ v: 'Ad Soyad', s: 1 }, { v: 'Görev (E/T)', s: 1 }, { v: 'Tutabildiği nöbetler', s: 1 }, { v: 'Aktif', s: 1 }]];
-  for (const role of ['E', 'T']) for (const p of state.people.filter(x => x.role === role))
+  for (const role of ['E', 'T']) for (const p of state.people.filter(x => x.role === role).sort(byName))
     rows.push([{ v: p.name, s: 2 }, { v: role, s: 2 }, { v: p.hours.length ? p.hours.join(', ') : 'yok', s: 2 }, { v: p.active !== false ? 'Evet' : 'Hayır', s: 2 }]);
   download('Personel_Listesi.xlsx', makeXlsx([{ name: 'Personel', xml: sheetXml(rows, [30, 14, 22, 10]) }]));
 }
@@ -2952,15 +2955,15 @@ function renderPrintCalendar(k, screen) {
 let _printTitle = null, _oldTitle = null;
 window.addEventListener('beforeprint', () => {
   _oldTitle = document.title;
-  document.title = _printTitle || (monthTitle(state.currentMonth) + ' Nöbet Çizelgesi - Kartal Şehir Hastanesi v1.13');
+  document.title = _printTitle || (monthTitle(state.currentMonth) + ' Nöbet Çizelgesi - Kartal Şehir Hastanesi v1.14');
 });
 window.addEventListener('afterprint', () => {
   if (_oldTitle) document.title = _oldTitle;
   document.body.classList.remove('psum'); document.body.classList.remove('pgap'); _printTitle = null;
 });
-function printSchedule() { _printTitle = monthTitle(state.currentMonth) + ' Nöbet Çizelgesi - Kartal Şehir Hastanesi v1.13'; window.print(); }
+function printSchedule() { _printTitle = monthTitle(state.currentMonth) + ' Nöbet Çizelgesi - Kartal Şehir Hastanesi v1.14'; window.print(); }
 function printSummary() {
-  _printTitle = monthTitle(state.currentMonth) + ' Nöbet Dağılım Özeti - Kartal Şehir Hastanesi v1.13';
+  _printTitle = monthTitle(state.currentMonth) + ' Nöbet Dağılım Özeti - Kartal Şehir Hastanesi v1.14';
   document.body.classList.add('psum');
   window.print();
   setTimeout(() => document.body.classList.remove('psum'), 500);
