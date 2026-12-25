@@ -2,7 +2,7 @@
 <html lang="tr"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
 
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Kartal Şehir Hastanesi Nöbet Programı v1.10</title>
+<title>Kartal Şehir Hastanesi Nöbet Programı v1.13</title>
 <style>
   :root {
     --bg: #8d9bb0; --card: #bac6d6; --line: #55657b; --text: #070d14; --muted: #28343f;
@@ -153,7 +153,16 @@
   button.primary { background: linear-gradient(#2272c2, #082f5c); border-color: #02142c; box-shadow: 0 2px 0 #02142c, 0 3px 6px rgba(0,0,0,.35), inset 0 1px 0 rgba(255,255,255,.4); }
   header .month button { background: linear-gradient(#1a5a9e, #0a2d56); border-color: #02142c; box-shadow: 0 2px 0 #02142c, inset 0 1px 0 rgba(255,255,255,.3); }
   input[type=text], input[type=number], select { box-shadow: inset 0 2px 3px rgba(0,0,0,.22); border-color: #4b5c73; }
+  #gapPrint { display: none; page: gerekce; }
+  @page gerekce { size: A4 portrait; margin: 12mm; }
   @media print {
+    body.pgap main, body.pgap #topbar { display: none !important; }
+    body.pgap #gapPrint { display: block !important; font-size: 10.5px; color: #000; }
+    #gapPrint h1 { font-size: 17px; margin: 0 0 1mm; } #gapPrint .meta { font-size: 10px; margin: 0 0 3mm; }
+    #gapPrint .gw { border-top: 1px solid #999; padding: 2mm 0; page-break-inside: avoid; break-inside: avoid; }
+    #gapPrint .gw h3 { font-size: 11.5px; margin: 0 0 1mm; } #gapPrint .gw div { line-height: 1.4; }
+    #gapPrint .tag { font-weight: 400; font-size: 9.5px; border: 1px solid #777; border-radius: 3px; padding: 0 3px; margin-left: 4px; }
+    #gapPrint table { border-collapse: collapse; width: 100%; margin: 1mm 0 3mm; } #gapPrint th, #gapPrint td { border: 1px solid #888; padding: 1px 4px; font-size: 9.5px; text-align: left; }
     #topbar { position: static; box-shadow: none; }
     button, .card, nav button { box-shadow: none !important; }
     @page { size: A4 landscape; margin: 10mm; }
@@ -207,7 +216,7 @@
   </div>
   <span id="saveStatus"></span>
   <div id="signR">
-    <span class="ver">v1.10</span>
+    <span class="ver">v1.13</span>
     <span class="nm">Bora</span>
   </div>
   <div id="cloudOverlay" style="display:none;position:fixed;inset:0;background:rgba(141,155,176,.95);z-index:50;align-items:center;justify-content:center"><div style="background:#bac6d6;border:1px solid var(--line);border-radius:8px;padding:20px 26px;max-width:420px;text-align:center;line-height:1.5">Veriler buluttan yükleniyor…</div></div>
@@ -221,6 +230,7 @@
   <button data-tab="ayarlar" onclick="showTab('ayarlar')">Ayarlar</button>
 </nav>
 </div>
+<div id="gapPrint"></div>
 <main>
   <section class="tab" id="tab-personel"></section>
   <section class="tab" id="tab-ay"></section>
@@ -1842,7 +1852,7 @@ function renderStats(k) {
   const swNet = {}; for (const s of swapsOf(k)) { swNet[s.to] = (swNet[s.to] || []).concat('+1 (' + personName(s.from) + ' yerine)'); swNet[s.from] = (swNet[s.from] || []).concat('−1 (' + personName(s.to) + ' tuttu)'); }
   const now = new Date(); const hasSch = !!(mo.schedule && Object.keys(mo.schedule).length);
   let h = `<div class="card noprint" id="sumCard"><h2>Özet</h2>
-    <div class="printonly"><h2 style="margin:0 0 1mm;font-size:17px">Kartal Şehir Hastanesi – ${monthTitle(k)} Nöbet Dağılım Özeti <span style="font-size:11px;font-weight:400">v1.10</span></h2>
+    <div class="printonly"><h2 style="margin:0 0 1mm;font-size:17px">Kartal Şehir Hastanesi – ${monthTitle(k)} Nöbet Dağılım Özeti <span style="font-size:11px;font-weight:400">v1.13</span></h2>
     <p class="hint">${mo.approved ? 'Onaylı çizelge' : 'Taslak çizelge'} · Hazırlanma: ${now.toLocaleDateString('tr-TR')} ${nowHM()}. Aşağıdaki tablo her kişinin bu ay aldığı nöbet sayılarını, hakediş puanını, hafta sonu/tatil nöbetlerini ve yıl boyunca Perşembe–Pazar 24 saat dağılımını gösterir.</p></div>
     ${(() => { if (parseKey(k)[1] !== 1) return '';
       if (!covOf(k)) return '<p class="hint"><b>1 Ocak:</b> önceden yazılmadığı için bu çizelgede planlandı ve puantaja dahil.</p>';
@@ -2136,54 +2146,205 @@ function setGapCell(d, t, i, v) {
   while (arr.length <= i) arr.push(null);
   const old = arr[i] || null; arr[i] = v || null; swapAfterCellChange(state.currentMonth, d, t, old, v || null); gapMsg = ''; const mo = getMonth(state.currentMonth); if (mo.gapAuto) delete mo.gapAuto[d + '|' + t + '|' + i]; if (mo.gapWhy) delete mo.gapWhy[d + '|' + t + '|' + i]; save(); render();
 }
+// Öneri listesinden isme tıklanınca: yaz ve programın değerlendirmesini kaydet
+function pickGap(d, t, i, pid) {
+  setGapCell(d, t, i, pid);
+  const k = state.currentMonth; const mo = getMonth(k); mo.gapWhy = mo.gapWhy || {};
+  try { const w = gapWhy(k, d, t, i, false); if (w) { mo.gapWhy[d + '|' + t + '|' + i] = 'Elle seçildi.\n' + w; save(); render(); } } catch (e) { console.error(e); }
+}
 function gapCtx(k) {
-  const [y, m] = parseKey(k); const cov = covOf(k); const D = daysInMonth(y, m) + extOf(k); const S = state.settings;
+  const [y, m] = parseKey(k); const cov = covOf(k); const D = daysInMonth(y, m) + extOf(k); const DM = daysInMonth(y, m); const S = state.settings;
   const g = gapSched(k); const tail = prevTail(k);
   const st = withDraft(k, () => monthStats(k));
   const hist = yearHistory(k); const adj = prevAdjust(k); const prevImp = prevImportant(k);
-  // Tüm boşluklar dolduğunda grup ortalaması: toplam talep puanı / nöbet tutabilen kişi sayısı
-  const avg = {}, band = {};
-  for (const role of ['E', 'T']) {
-    const A = activePeople(role).filter(p => p.hours.length); let tot = 0, step = 0;
-    for (let d = 1; d <= daysInMonth(y, m); d++) { if (d > cov && skipOf(k, d)) continue; const dt = dayTypeOf(k, d);
-      for (const t of TYPES) if (t[0] === role) { const c = +S.staffing[dt][t] || 0; const v = hakedis(k, d, typeHours(t)); tot += c * v; if (c && v) step = gcd(step, v); } }
-    avg[role] = A.length ? tot / A.length : 0; band[role] = ptsBand(avg[role], step, +S.maxPtsDev);
-  }
+  const grq = grantedReqs(k);
   // Kişi -> mevcut nöbetler (önceki ay sonu + taslak)
   const shifts = {};
   const add = (pid, d, h) => { const a = shifts[pid] = shifts[pid] || []; if (!a.some(e => e.d === d && e.h === h)) a.push({ d, h }); };
   for (const pid in tail) tail[pid].forEach(e => add(pid, e.off, e.h));
   for (let d = 1; d <= cov; d++) { const row = dayRow(k, d); for (const t of TYPES) (row[t] || []).forEach(pid => pid && add(pid, d, typeHours(t))); }
   for (let d = 1 + cov; d <= D; d++) { if (skipOf(k, d)) continue; const row = g[d] || {}; for (const t of TYPES) (row[t] || []).forEach(pid => pid && add(pid, d, typeHours(t))); }
-  return { k, y, m, cov, D, S, g, st, hist, adj, prevImp, avg, band, shifts, m1: ordOf(y, m, 1) };
+  // Ay sonu (tüm boşluklar dolduğunda) beklenen grup değerleri: asıl motorla aynı kurallar
+  // (denge muafiyeti / saat sınırı / cengaver ortalamaya katılmaz; puanı serbest olanlar puan ortalamasına katılmaz)
+  const avg = {}, band = {}, proj = {}, pps = {}, cat = {}; const md = +S.maxShiftDev || 0;
+  for (const role of ['E', 'T']) {
+    const A = activePeople(role).filter(p => p.hours.length && !noAvg(k, p.id)); const P = A.filter(p => !ptsFree(p)); const N = A.filter(canNormal);
+    let totN = 0, totP = 0, tot24 = 0, totHs = 0, step = 0, nS = 0, pS = 0; const catTot = {}; CATS.forEach(c => catTot[c] = 0);
+    for (let d = 1; d <= DM; d++) { if (d > cov && skipOf(k, d)) continue; const dt = dayTypeOf(k, d);
+      for (const t of TYPES) if (t[0] === role) { const c = +S.staffing[dt][t] || 0; if (!c) continue; const h = typeHours(t), v = hakedis(k, d, h);
+        totN += c; totP += c * v; if (h < 24) { nS += c; pS += c * v; } if (v) step = gcd(step, v); if (h === 24) { tot24 += c; for (const cc of catsOf(k, d)) catTot[cc] += c; } if (isHoliday(k, d)) totHs += c; } }
+    // Ortalamaya katılmayanların (muaf, saat sınırı, cengaver, pasif sayılmayan) şu anki nöbetleri toplamdan düşülür
+    for (const q of activePeople(role).filter(q => q.hours.length && noAvg(k, q.id))) { const s0 = st[q.id] || { total: 0, pts: 0, cnt: {}, hs: 0 };
+      totN -= s0.total; totP -= s0.pts; tot24 -= (s0.cnt || {})[role + 24] || 0; totHs -= s0.hs || 0;
+      for (const cc of CATS) catTot[cc] -= ((s0.cats || {})[role + '24|' + cc] || 0); }
+    // Puanı serbest olanların ay sonu puanı tahmini (şu anki nöbet başı puanı × beklenen nöbet sayısı)
+    const avgN = A.length ? totN / A.length : 0; let pfPts = 0;
+    const ppsShort = nS ? pS / nS : 0; // 14/8 saatlik nöbetlerin ortalama puanı (henüz nöbeti olmayan için tahmin)
+    for (const p of A.filter(ptsFree)) { const s0 = st[p.id] || { total: 0, pts: 0 }; pfPts += s0.total ? s0.pts / s0.total * Math.max(s0.total, avgN) : 0; }
+    const avgP = P.length ? Math.max(0, totP - pfPts) / P.length : 0;
+    const avg24 = N.length ? tot24 / N.length : 0, avgHs = A.length ? totHs / A.length : 0;
+    const sb = a => ({ lo: Math.floor(a + 1e-9) - md, hi: Math.ceil(a - 1e-9) + md });
+    const gB = { avgN, avgO: avgN, avg24, avgPts: avgP, step, N, band: ptsBand(avgP, step, +S.maxPtsDev), bandN: sb(avgN),
+      bandO: N.length ? { lo: sb(avgN).lo, hi: sb(avgN).hi + extraOf(role) } : sb(avgN), band24: sb(avg24), bandHsN: sb(avgHs), bandHsO: sb(avgHs) };
+    proj[role] = gB; avg[role] = avgP; band[role] = gB.band; pps[role] = avgN ? Math.max(step || 1, avgP / avgN) : 8;
+    // Per/Cum/Cmt/Paz 24 saat: yıl sonu dağılımı ve bu ayın kişi başı sınırı
+    const E24 = activePeople(role).filter(p => p.hours.includes(24) && !isBalOut(k, p.id)); const ci = {};
+    for (const c of CATS) { const key = role + '24|' + c; let sum = 0;
+      for (const p of E24) sum += (+((hist[p.id] || {})[key]) || 0);
+      const n = E24.length || 1; const fin = (sum + Math.max(0, catTot[c])) / n;
+      ci[c] = { hi: Math.ceil(fin - 1e-9), avg: fin, cap: E24.length ? Math.max(1, Math.ceil(catTot[c] / E24.length - 1e-9)) : 99 }; }
+    cat[role] = ci;
+  }
+  // Boş yerler: gün -> boş kalan nöbet saatleri (kalan müsait gün hesabı için)
+  const emptyH = {};
+  for (let d = 1 + cov; d <= D; d++) { if (skipOf(k, d)) continue; const dt = dayTypeOf(k, d); const row = g[d] || {};
+    for (const t of TYPES) { const need = +S.staffing[dt][t] || 0; for (let i = 0; i < need; i++) if (!(row[t] || [])[i]) (emptyH[d] = emptyH[d] || []).push(t); } }
+  return { k, y, m, cov, D, DM, S, g, st, hist, adj, prevImp, grq, avg, band, proj, pps, cat, emptyH, multi: Object.keys(emptyH).length > 1, shifts, m1: ordOf(y, m, 1) };
 }
 const wkIdOf = (m1, d) => { const o = m1 - 1 + d; const wd = ((o + 4) % 7 + 7) % 7; return (wd === 6 || wd === 0) ? Math.floor((wd === 6 ? o : o - 1) / 7) : null; };
-// Bir boşluğa (gün d, tür t) bir kişinin yazılabilirliği
+// Bir kişinin d gününe h saatlik nöbet için kurallara uygunluğu (mazeret, aynı gün, nöbet arası)
+function gapRuleOk(cx, pid, d, h) {
+  if (excusedOn(cx.k, pid, d)) return false;
+  for (const e of (cx.shifts[pid] || [])) { if (e.d === d) return false; const r = e.d < d ? gapReq(e.h, h) : gapReq(h, e.h); if (Math.abs(e.d - d) < r) return false; }
+  return true;
+}
+// Bir boşluğa (gün d, tür t) bir kişinin değerlendirmesi — asıl motorun ölçütleriyle
 function gapEval(cx, p, d, t) {
-  const h = typeHours(t); const hard = [], warn = []; const k = cx.k;
-  if (excusedOn(k, p.id, d)) hard.push('o gün mazeretli');
-  { const cap = capOf(k, p.id); if (cap && d <= daysInMonth(cx.y, cx.m)) { const used = (cx.shifts[p.id] || []).filter(e => e.d >= 1 && e.d <= daysInMonth(cx.y, cx.m)).reduce((a, e) => a + e.h, 0); if (used + h > cap) hard.push('aylık saat sınırı doluyor'); } }
+  const h = typeHours(t); const hard = [], warn = [], rules = []; const k = cx.k; const role = p.role;
+  if (excusedOn(k, p.id, d)) hard.push({ c: 'exc', x: 'o gün mazeretli' });
+  { const cap = capOf(k, p.id); if (cap && d <= cx.DM) { const used = (cx.shifts[p.id] || []).filter(e => e.d >= 1 && e.d <= cx.DM).reduce((a, e) => a + e.h, 0); if (used + h > cap) hard.push({ c: 'cap', x: 'aylık saat sınırı doluyor' }); } }
   for (const e of (cx.shifts[p.id] || [])) {
     const dd = Math.abs(e.d - d);
-    if (e.d === d) { hard.push(fmtDay(k, d) + ' günü zaten ' + e.h + ' saat nöbeti var'); continue; }
+    if (e.d === d) { hard.push({ c: 'same', x: fmtDay(k, d) + ' günü zaten ' + e.h + ' saat nöbeti var' }); continue; }
     const r = e.d < d ? gapReq(e.h, h) : gapReq(h, e.h);
-    if (dd < r) hard.push(fmtDay(k, e.d) + ' tarihli ' + e.h + ' saatlik nöbetiyle arası en az ' + r + ' gün olmalı');
+    if (dd < r) hard.push({ c: 'gap', x: fmtDay(k, e.d) + ' tarihli ' + e.h + ' saatlik nöbetiyle arası en az ' + r + ' gün olmalı', ref: fmtDay(k, e.d) + ' ' + e.h + ' s' });
   }
-  const c = prevRuleBlocks(cx.prevImp, p.id, t, k, d);
-  if (c) warn.push('geçen ay da ' + CAT_LABEL[c] + ' 24 saat tuttu');
+  const s = cx.st[p.id] || { pts: 0, total: 0, cats: {}, hs: 0, cnt: {} };
+  const g = cx.proj[role]; let pb = personBands(g, p, cx.adj[p.id]); const pf = ptsFree(p); const cg = isCeng(k, p.id);
+  if (cg) { const c0 = Math.max(0, Math.floor(g.avgN + 1e-9) - 1), p0 = Math.floor(g.avgPts / (g.step || 1) + 1e-9) * (g.step || 1) - CENG_PTS;
+    pb = Object.assign({}, pb, { cnt: { lo: c0, hi: c0 }, pts: { lo: p0 - CENG_PTS, hi: p0 } }); } // cengaver: grubun 1 eksiği, en az 8 puan az
+  const slotP = hakedis(k, d, h); const after = s.pts + slotP, totAfter = s.total + 1; const c24 = (s.cnt || {})[role + 24] || 0;
+  const req = d <= cx.DM && (cx.grq[p.id] || []).includes(d);
+  // Kural seviyesindeki adalet ölçütleri (asıl motorda da kural gibi uygulananlar)
+  if (totAfter > pb.cnt.hi) rules.push({ c: 'cnt', w: totAfter - pb.cnt.hi, x: `bu nöbetle ${totAfter} nöbete çıkıp kendi aralığını (${fmtBand(pb.cnt)}) aşar` });
+  if (!isWorkdayAt(k, d)) for (const e of (cx.shifts[p.id] || [])) if (Math.abs(e.d - d) === 1 && !isWorkdayAt(k, e.d)) { rules.push({ c: 'pair', w: 1, x: `aynı tatil/hafta sonunda ${fmtDay(k, e.d)} günü zaten nöbette` }); break; }
+  let yc = null;
+  if (h === CAT_H && canNormal(p)) for (const cc of catsOf(k, d)) {
+    const key = role + '24|' + cc; const v = (+((cx.hist[p.id] || {})[key]) || 0) + ((s.cats || {})[key] || 0); const mc = (s.cats || {})[key] || 0; const ci = cx.cat[role][cc];
+    yc = { c: cc, v };
+    if (!isBalOut(k, p.id) && v + 1 > ci.hi) rules.push({ c: 'cat', w: v + 1 - ci.hi, x: `bu yıl zaten ${v} ${CAT_LABEL[cc]} 24 saat tuttu; herkes bir almadan ikincisi yazılmaz` });
+    else if (mc + 1 > ci.cap) rules.push({ c: 'cat', w: mc + 1 - ci.cap, x: `bu ay zaten ${mc} ${CAT_LABEL[cc]} 24 saat tuttu (bu ay kişi başı en fazla ${ci.cap})` });
+  }
+  if (!pf && after > pb.pts.hi) rules.push({ c: 'pts', w: (after - pb.pts.hi) / cx.pps[role], x: `hakedişi ${after} puana çıkıp kendi aralığını (${pb.pts.lo}–${pb.pts.hi}) aşar` });
+  if (h === 24 && canNormal(p) && c24 + 1 > pb.c24.hi) rules.push({ c: 'c24', w: c24 + 1 - pb.c24.hi, x: `${c24 + 1}. 24 saatini alır (24 saat aralığı ${fmtBand(pb.c24)})` });
+  // Uyarılar (tercih seviyesinde)
+  const pc = prevRuleBlocks(cx.prevImp, p.id, t, k, d);
+  if (pc) warn.push('geçen ay da ' + CAT_LABEL[pc] + ' 24 saat tuttu');
   const w = wkIdOf(cx.m1, d);
-  if (w !== null) for (const e of (cx.shifts[p.id] || [])) { const w2 = wkIdOf(cx.m1, e.d); if (w2 !== null && Math.abs(w2 - w) === 1) { warn.push('arka arkaya hafta sonu nöbeti olur (' + fmtDay(k, e.d) + ')'); break; } }
-  if (!isWorkdayAt(k, d)) for (const e of (cx.shifts[p.id] || [])) if (Math.abs(e.d - d) === 1 && !isWorkdayAt(k, e.d)) { warn.push('tatil/hafta sonu art arda iki gün olur (' + fmtDay(k, e.d) + ')'); break; }
-  const s = cx.st[p.id] || { pts: 0, total: 0, cats: {} }; const ap = (cx.adj[p.id] || {}).pts || 0;
-  const slotP = hakedis(k, d, h); const after = s.pts + slotP;
-  if (after + ap > cx.band[p.role].hi) warn.push('hakedişi ' + after + ' puana çıkar (üst sınır ' + (cx.band[p.role].hi - ap) + ')');
-  let cat = 0; if (h === CAT_H) for (const cc of catsOf(k, d)) cat += (+((cx.hist[p.id] || {})[t + '|' + cc]) || 0) + (s.cats[t + '|' + cc] || 0);
-  const score = (after + ap - cx.avg[p.role]) * 10 + (s.total + ((cx.adj[p.id] || {}).cnt || 0)) * 3 + cat * 2 + (isHoliday(k, d) ? (s.hs || 0) * 6 : 0) + warn.length * 1000;
-  return { p, hard, warn, score, pts: s.pts, total: s.total, slotP };
+  if (w !== null && h > 8) for (const e of (cx.shifts[p.id] || [])) { const w2 = wkIdOf(cx.m1, e.d); if (e.h > 8 && w2 !== null && Math.abs(w2 - w) === 1) { warn.push('arka arkaya hafta sonu nöbeti olur (' + fmtDay(k, e.d) + ')'); break; } }
+  // İhtiyaç: kişinin kendi hedefine (geçen ay dahil) göre eksiği. Nöbet ve puan eşit önemde (motorla aynı).
+  const cC = (pb.cnt.lo + Math.min(pb.cnt.hi, pb.cnt.lo + 1)) / 2, pC = (pb.pts.lo + pb.pts.hi) / 2;
+  const needCnt = cC - s.total, needPts = pf ? 0 : (pC - s.pts) / cx.pps[role]; const need = needCnt + needPts;
+  // Geldiği gün: ayda mazeretsiz gün sayısı; kalan müsait gün: boş yeri olan ve kurallara uyan günler
+  let availDays = 0, freeDays = 0;
+  for (let dd = 1 + cx.cov; dd <= cx.DM; dd++) { if (skipOf(k, dd)) continue; if (!excusedOn(k, p.id, dd)) availDays++;
+    const hs = (cx.emptyH[dd] || []).map(typeHours).filter(x => p.hours.includes(x));
+    if (hs.length && hs.some(x => gapRuleOk(cx, p.id, dd, x))) freeDays++; }
+  const ruleW = rules.reduce((a, r) => a + r.w, 0);
+  return { cg, multi: cx.multi, p, hard, warn, rules, ruleW, req, need, needCnt, needPts, pb, pf, s, slotP, after, totAfter, c24, yc, availDays, freeDays, hs: s.hs || 0,
+    pts: s.pts, total: s.total, hol: isHoliday(k, d), h };
+}
+// Sıralama: istek > kural seviyesindeki adalet > uyarı > hedefe göre ihtiyaç > kalan müsait gün > 24 saat / tatil / yıllık gün dengesi
+function gapCmp(a, b) {
+  if (a.req !== b.req) return a.req ? -1 : 1;
+  if (Math.abs(a.ruleW - b.ruleW) > 1e-6) return a.ruleW - b.ruleW;
+  if (a.warn.length !== b.warn.length) return a.warn.length - b.warn.length;
+  // Aciliyet: eksiği olan ve ayın geri kalanında müsait günü az olan önce (ör. ayın sonunda mazereti olan, şimdi yazılmazsa eksik kalır)
+  if (a.multi) { const ua = a.need > 0 ? a.need / Math.max(1, a.freeDays) : 0, ub = b.need > 0 ? b.need / Math.max(1, b.freeDays) : 0;
+    if (Math.abs(ua - ub) > 0.08) return ub - ua; }
+  if (Math.abs(a.need - b.need) > 0.2) return b.need - a.need;
+  if (a.multi && a.freeDays !== b.freeDays) return a.freeDays - b.freeDays;
+  if (a.h === 24 && a.c24 !== b.c24) return a.c24 - b.c24;
+  if (a.hol && a.hs !== b.hs) return a.hs - b.hs;
+  if (a.yc && b.yc && a.yc.v !== b.yc.v) return a.yc.v - b.yc.v;
+  if (Math.abs(a.need - b.need) > 1e-6) return b.need - a.need;
+  return a.p.name.localeCompare(b.p.name, 'tr');
 }
 function gapCandidates(cx, d, t) {
   const h = typeHours(t);
-  return activePeople(t[0]).filter(p => p.hours.includes(h)).map(p => gapEval(cx, p, d, t)).sort((a, b) => a.score - b.score);
+  return activePeople(t[0]).filter(p => p.hours.includes(h)).map(p => gapEval(cx, p, d, t)).sort((a, b) => (a.hard.length ? 1 : 0) - (b.hard.length ? 1 : 0) || gapCmp(a, b));
+}
+const gN = e => e.p.name;
+const gStat = e => `${e.total} nöbet / ${e.pts} puan${e.pf ? ' (puanı serbest)' : ''}; hedefi${e.multi ? ' (ay sonu tahmini)' : ''} ${fmtBand(e.pb.cnt)} nöbet${e.pf ? '' : ', ' + e.pb.pts.lo + '–' + e.pb.pts.hi + ' puan'}${e.cg ? ' (cengaver bonusu: grubun 1 eksiği)' : ''}`;
+// İki aday arasında, sıralamayı belirleyen ilk ölçütün açıklaması: neden a, b'nin önünde?
+function gapReason(a, b) {
+  const A = gN(a), B = gN(b);
+  if (a.req !== b.req) return `${A} bu gün için istekte bulundu (kurayla kesinleşti); istekler kesin yazılır.`;
+  if (Math.abs(a.ruleW - b.ruleW) > 1e-6) return `${B} yazılsaydı: ${b.rules.map(r => r.x).join('; ')}.` + (a.rules.length ? ` (${A} için de: ${a.rules.map(r => r.x).join('; ')}, ama daha hafif.)` : '');
+  if (a.warn.length !== b.warn.length) return `${B} için uyarı var: ${b.warn.join('; ')}.`;
+  if (a.multi) { const ua = a.need > 0 ? a.need / Math.max(1, a.freeDays) : 0, ub = b.need > 0 ? b.need / Math.max(1, b.freeDays) : 0;
+    if (Math.abs(ua - ub) > 0.08) return `${A} daha acil: hedefine göre eksiği ${a.needCnt >= 0.5 ? Math.round(a.needCnt) + ' nöbet' : 'az'} ve ay içinde yazılabileceği ${a.freeDays} gün kaldı (${B}: ${b.freeDays} gün; ${gStat(b)}). Şimdi yazılmazsa eksik kalabilir.`; }
+  if (Math.abs(a.need - b.need) > 0.2) {
+    const parts = [];
+    if (Math.abs(a.needCnt - b.needCnt) >= 0.5) parts.push(`nöbet sayısı ${A}: ${a.total} (hedef ${fmtBand(a.pb.cnt)}), ${B}: ${b.total} (hedef ${fmtBand(b.pb.cnt)})`);
+    if (!a.pf && !b.pf && Math.abs(a.pts - b.pts - ((a.pb.pts.lo + a.pb.pts.hi) - (b.pb.pts.lo + b.pb.pts.hi)) / 2) >= 1) parts.push(`puan ${A}: ${a.pts} (hedef ${a.pb.pts.lo}–${a.pb.pts.hi}), ${B}: ${b.pts} (hedef ${b.pb.pts.lo}–${b.pb.pts.hi})`);
+    return `${A} kendi hedefinin daha gerisinde – ${parts.length ? parts.join('; ') : `${A}: ${gStat(a)}; ${B}: ${gStat(b)}`}.`;
+  }
+  if (a.multi && a.freeDays !== b.freeDays) return `İkisinin eksiği yakın; ay içinde kalan müsait gün ${A} için daha az (${A}: ${a.freeDays} gün, ${B}: ${b.freeDays} gün). Bu günü kaçırırsa nöbetini tamamlaması zorlaşır.`;
+  if (a.h === 24 && a.c24 !== b.c24) return `İkisi de eşit durumda; bu ay ${A} ${a.c24}, ${B} ${b.c24} adet 24 saat tuttu.`;
+  if (a.hol && a.hs !== b.hs) return `İkisi de eşit durumda; bu ay ${A} ${a.hs}, ${B} ${b.hs} hafta sonu/tatil nöbeti tuttu.`;
+  if (a.yc && b.yc && a.yc.v !== b.yc.v) return `İkisi de eşit durumda; bu yıl ${A} ${a.yc.v}, ${B} ${b.yc.v} ${CAT_LABEL[a.yc.c]} 24 saat tuttu.`;
+  if (Math.abs(a.need - b.need) > 1e-6) return `Durumları çok yakın; hedefe göre eksik ${A} için az farkla daha fazla (${A}: ${gStat(a)} — ${B}: ${gStat(b)}).`;
+  return `Durumları tamamen eşit; alfabetik sıraya göre seçildi.`;
+}
+// Ayın tamamı için adalet sorunları (otomatik seçimin "bütün ay" gerekçesi için)
+function gapIssues(k, hist) {
+  return withDraft(k, () => {
+    const st = monthStats(k), bst = balanceStats(k), adj = prevAdjust(k); const out = {};
+    for (const role of ['E', 'T']) {
+      const g = groupAverages(k, role, bst, adj);
+      for (const p of g.N.concat(g.O)) { if (noAvg(k, p.id)) continue; const s = bst[p.id] || { total: 0, pts: 0, cnt: {} }; const pb = personBands(g, p, adj[p.id]);
+        const dc = devOutG(s.total, pb.cnt); if (dc) out[p.id + '|cnt'] = { v: Math.abs(dc), x: `${p.name} ${s.total} nöbette kalırdı (hedef ${fmtBand(pb.cnt)})` };
+        if (!ptsFree(p)) { const dp = devOutG(s.pts, pb.pts); if (dp) out[p.id + '|pts'] = { v: Math.abs(dp) / 8, x: `${p.name} ${s.pts} puana ${dp > 0 ? 'çıkardı' : 'düşerdi'} (hedef ${pb.pts.lo}–${pb.pts.hi})` }; }
+        if (canNormal(p)) { const c = (s.cnt || {})[role + 24] || 0; const d4 = devOutG(c, pb.c24); if (d4) out[p.id + '|c24'] = { v: Math.abs(d4), x: `${p.name} ${c} adet 24 saat alırdı (aralık ${fmtBand(pb.c24)})` }; } }
+      const yc = yearCats(k, role, st, hist);
+      for (const pid in yc.val) yc.val[pid].forEach((v, i) => { if (v > yc.band[i].hi) out[pid + '|cat' + i] = { v: v - yc.band[i].hi, x: `${personName(pid)} bu yıl ${v}. ${CAT_LABEL[CATS[i]]} 24 saatini alırdı (diğerleri en fazla ${yc.band[i].hi})` }; });
+    }
+    return out;
+  });
+}
+// Bir hücreye yazılan kişinin ayrıntılı gerekçesi (hücre boşmuş gibi değerlendirilir). auto = motor seçti mi
+function gapWhy(k, d, t, i, auto) {
+  const g = gapSched(k); const arr = g[d] && g[d][t]; const pid = arr && arr[i]; if (!pid) return '';
+  arr[i] = null; let cx, cand;
+  try { cx = gapCtx(k); cand = gapCandidates(cx, d, t); } finally { arr[i] = pid; }
+  const e = cand.find(c => c.p.id === pid); if (!e) return '';
+  const ok = cand.filter(c => !c.hard.length); const no = cand.filter(c => c.hard.length);
+  const L = [];
+  L.push(`${cand.length} kişi bu nöbet türünü tutabiliyor; ${ok.length} tanesi o gün kurallara uygundu.`);
+  const grp = (c, lbl, f) => { const xs = no.filter(x => x.hard.some(hh => hh.c === c)); if (xs.length) L.push(`• ${lbl}: ${xs.map(f || (x => gN(x))).join(', ')}`); };
+  grp('exc', 'Mazeretli olduğu için yazılamadı'); grp('same', 'O gün başka nöbette'); grp('gap', 'Nöbetler arası gün kuralına takıldı', x => `${gN(x)} (${x.hard.filter(hh => hh.c === 'gap').map(hh => hh.ref).join(', ')})`); grp('cap', 'Aylık saat sınırı dolu');
+  const yr = e.yc ? ` Bu yıl ${CAT_LABEL[e.yc.c]} 24 saat sayısı: ${e.yc.v} → ${e.yc.v + 1}.` : '';
+  L.push(`Seçilen ${gN(e)}: bu nöbetten önce ${gStat(e)}. Bu nöbetle ${e.totAfter} nöbet${e.pf ? '' : ' / ' + e.after + ' puan'} olur (+${e.slotP} puan). Ayda mazeretsiz günü: ${e.availDays}${cx.multi ? ', boş yeri olan ve kurallara uyan kalan günü: ' + e.freeDays : ''}.${yr}` + (e.req ? ' Bu gün için isteği vardı.' : '') + (e.rules.length ? ' Not: ' + e.rules.map(r => r.x).join('; ') + '.' : '') + (e.warn.length ? ' Uyarı: ' + e.warn.join('; ') + '.' : ''));
+  const rank = ok.indexOf(e);
+  const others = ok.filter(x => x !== e);
+  if (rank <= 0) {
+    if (others.length) { L.push('Son kalan adaylarla karşılaştırma:'); for (const b of others.slice(0, 4)) L.push(`• ${gN(b)} yerine ${gN(e)}: ${gapReason(e, b)}`); }
+    else L.push('O gün kurallara uyan başka kimse yoktu.');
+  } else {
+    // Gün tek başına değerlendirilince öne çıkan adaylar vardı; motor ayın tamamına bakarak seçti. Farkı somut olarak göster.
+    L.push(auto ? 'Bu gün tek başına değerlendirilince öne çıkan adaylar vardı; motor ayın tamamını birlikte dengeleyerek şu kişiyi seçti: ' + gN(e) + '.' : 'Programın sıralamasında öne çıkan adaylar:');
+    const base = auto ? gapIssues(k, cx.hist) : null;
+    for (const b of ok.slice(0, rank).slice(0, 3)) {
+      let txt = `• ${gN(b)}: ${gapReason(b, e).replace('Durumları tamamen eşit; alfabetik sıraya göre seçildi.', 'Bu gün tek başına bakılınca ikisi eşit durumdaydı.')}`;
+      if (auto) { arr[i] = b.p.id; let alt; try { alt = gapIssues(k, cx.hist); } finally { arr[i] = pid; }
+        const worse = Object.keys(alt).filter(key => !base[key] || alt[key].v > base[key].v + 1e-6).map(key => alt[key].x);
+        txt += worse.length ? ` Ancak ${gN(b)} yazılsaydı ayın sonunda: ${worse.slice(0, 3).join('; ')}.` : ` ${gN(b)} de yazılabilirdi; ayın genel dengesi ikisinde de aynı kalıyordu.`; }
+      L.push(txt);
+    }
+    if (ok.length > rank + 1) for (const b of ok.slice(rank + 1, rank + 3)) L.push(`• ${gN(b)} yerine ${gN(e)}: ${gapReason(e, b)}`);
+  }
+  return L.join('\n');
 }
 function gapEmptySlots(cx) {
   const out = [];
@@ -2192,25 +2353,6 @@ function gapEmptySlots(cx) {
     for (const t of TYPES) { const need = +cx.S.staffing[dt][t] || 0; for (let i = 0; i < need; i++) if (!(row[t] || [])[i]) out.push({ d, t, i }); }
   }
   return out;
-}
-// Otomatik yazılan bir hücrenin gerekçesi (hücre boşmuş gibi değerlendirilir)
-function gapWhy(k, d, t, i) {
-  const g = gapSched(k); const arr = g[d] && g[d][t]; const pid = arr && arr[i]; if (!pid) return '';
-  arr[i] = null; let cx, cand;
-  try { cx = gapCtx(k); cand = gapCandidates(cx, d, t); } finally { arr[i] = pid; }
-  const e = cand.find(c => c.p.id === pid); if (!e) return '';
-  const ok = cand.filter(c => !c.hard.length); const no = cand.filter(c => c.hard.length);
-  const cnt = re => no.filter(c => c.hard.some(x => re.test(x))).length;
-  const exc = cnt(/mazeretli/), same = cnt(/zaten/), gap = cnt(/arası en az/);
-  const parts = [];
-  let a = cand.length + ' kişi bu nöbet türünü tutabiliyor; ' + ok.length + ' tanesi o gün kurallara uygundu';
-  const ex = []; if (exc) ex.push(exc + ' mazeretli'); if (gap) ex.push(gap + ' nöbetler arası gün kuralına takılıyor'); if (same) ex.push(same + ' o gün başka nöbette');
-  if (ex.length) a += ' (' + ex.join(', ') + ')'; parts.push(a + '.');
-  const after = e.pts + e.slotP; const rank = ok.filter(c => c.pts < e.pts).length + 1;
-  parts.push('Bu nöbet dışında ayda ' + e.pts + ' puan / ' + e.total + ' nöbeti var, bu nöbetle ' + after + ' puana çıkıyor (grup ortalaması ≈ ' + cx.avg[e.p.role].toFixed(1) + '). Uygun adaylar arasında puanı ' + rank + '. en düşük olan.');
-  if (e.warn.length) parts.push('Dikkat: ' + e.warn.join('; ') + '.');
-  else if (ok.length > 1 && rank > 1) parts.push('Motor tüm ayı birlikte dengelediği için (hafta sonu dağılımı, nöbet türü sayıları, yıllık 24 saat dengesi) en düşük puanlı kişi yerine bu kişiyi seçti.');
-  return parts.join(' ');
 }
 async function gapAutoFill() {
   const k = state.currentMonth; const mo = getMonth(k);
@@ -2230,11 +2372,34 @@ async function gapAutoFill() {
     mo.gap = sched; mo.gapAuto = auto;
   } catch (e) { console.error(e); alert('Hata: ' + e.message); }
   finally { mo.schedule = oldS; mo.locks = oldL; }
-  mo.gapWhy = {};
-  try { for (const key in (mo.gapAuto || {})) { const [d, t, i] = key.split('|'); const w = gapWhy(k, +d, t, +i); if (w) mo.gapWhy[key] = w; } } catch (e) { console.error(e); }
+  // Elle seçilenlerin gerekçeleri korunur (o hücrede aynı kişi duruyorsa)
+  const keepWhy = {}; for (const key in (mo.gapWhy || {})) if (!(mo.gapAuto || {})[key] && String(mo.gapWhy[key]).startsWith('Elle seçildi')) { const [d, t, i] = key.split('|'); if (((mo.gap || {})[d] || {})[t] && mo.gap[d][t][i]) keepWhy[key] = mo.gapWhy[key]; }
+  mo.gapWhy = keepWhy;
+  try { for (const key in (mo.gapAuto || {})) { const [d, t, i] = key.split('|'); const w = gapWhy(k, +d, t, +i, true); if (w) mo.gapWhy[key] = w; } } catch (e) { console.error(e); }
   const left = gapEmptySlots(gapCtx(k)).length;
   gapMsg = (before - left) + ' boşluk dolduruldu' + (left ? '; ' + left + ' boşluk için kurallara uyan kimse bulunamadı.' : '. Hepsi dolu.') + ' Otomatik yazılanlar mavi renkte.';
   save(); render();
+}
+// Boşluk tamamlama gerekçelerini yazdır / PDF
+function printGapWhy() {
+  const k = state.currentMonth; const mo = getMonth(k); const [y, m] = parseKey(k); const g = gapSched(k);
+  const keys = Object.keys(mo.gapWhy || {}).filter(x => { const [d, t, i] = x.split('|'); return ((g[d] || {})[t] || [])[i]; })
+    .sort((a, b) => { const [d1, t1, i1] = a.split('|'), [d2, t2, i2] = b.split('|'); return (+d1 - +d2) || (TYPES.indexOf(t1) - TYPES.indexOf(t2)) || (+i1 - +i2); });
+  if (!keys.length) { alert('Yazdırılacak gerekçe yok. Önce "Boşlukların hepsini otomatik doldur" deyin ya da öneri listesinden isim seçin.'); return; }
+  const now = new Date();
+  let h = `<h1>Kartal Şehir Hastanesi – ${monthTitle(k)} Nöbet Açıklamaları <span style="font-size:10px;font-weight:400">v1.13</span></h1>
+    <p class="meta">Hazırlanma: ${now.toLocaleDateString('tr-TR')} ${nowHM()}<br>
+    Değerlendirme ölçütleri (öncelik sırasıyla): mazeret, nöbetler arası gün ve kadro kuralları; istekler; nöbet sayısı aralığı, aynı hafta sonu iki gün yazılmaması, herkes bir almadan ikinci Per/Cum/Cmt/Paz 24 saat yazılmaması, puan ve 24 saat aralığı; kişinin geçen ay dahil hedefine göre eksiği (nöbet ve puan eşit önemde); ayın kalanında müsait günü az olanın önceliği.</p>`;
+  for (const x of keys) { const [d, t, i] = x.split('|');
+    // Sadece açıklama: kimin nasıl seçtiğine dair ifadeler çıkarılır
+    const txt = String(mo.gapWhy[x]).replace(/^Elle seçildi\.\n/, '').replace('Programın sıralamasında öne çıkan adaylar:', 'Değerlendirmede öne çıkan diğer adaylar:')
+      .replace(/Bu gün tek başına değerlendirilince öne çıkan adaylar vardı; motor ayın tamamını birlikte dengeleyerek şu kişiyi seçti: ([^\n]*)\./, 'Bu gün tek başına değerlendirilince öne çıkan adaylar vardı; ayın tamamı birlikte dengelenince $1 yazıldı:');
+    h += `<div class="gw"><h3>${fmtDay(k, +d)} ${DAYS[weekdayOf(y, m, +d)]} – ${typeLabel(t)} → ${esc(personName(g[d][t][i]))}</h3><div>${esc(txt).replace(/\n/g, '<br>')}</div></div>`; }
+  document.getElementById('gapPrint').innerHTML = h;
+  _printTitle = monthTitle(k) + ' Nöbet Açıklamaları - Kartal Şehir Hastanesi v1.13';
+  document.body.classList.add('pgap');
+  window.print();
+  setTimeout(() => document.body.classList.remove('pgap'), 500);
 }
 function gapFromSchedule() {
   const k = state.currentMonth; const mo = getMonth(k); if (!mo.schedule) { alert('Nöbet Çizelgesi sekmesinde bu ay için çizelge yok.'); return; }
@@ -2325,15 +2490,15 @@ function renderGap() {
   const cols = colsPerType(); const S = state.settings.staffing;
   const cx = gapCtx(k); const an = withDraft(k, () => analyze(k)); const empties = gapEmptySlots(cx);
   const hardList = an.hard.filter(x => !/boş kaldı$/.test(x));
-  const whyKeys = Object.keys(mo.gapWhy || {}).filter(x => (mo.gapAuto || {})[x]);
+  const whyKeys = Object.keys(mo.gapWhy || {}).filter(x => { const [d, t, i] = x.split('|'); return ((cx.g[d] || {})[t] || [])[i]; });
   whyKeys.sort((a, b) => { const [d1, t1, i1] = a.split('|'), [d2, t2, i2] = b.split('|'); return (+d1 - +d2) || (TYPES.indexOf(t1) - TYPES.indexOf(t2)) || (+i1 - +i2); });
   let gapBox = '';
   if (gapMsg || whyKeys.length) {
-    gapBox = '<div class="problems ok">' + (gapMsg ? '<b>' + esc(gapMsg) + '</b>' : '<b>' + whyKeys.length + ' hücre otomatik yazılmış durumda.</b>');
+    gapBox = '<div class="problems ok">' + (gapMsg ? '<b>' + esc(gapMsg) + '</b>' : '<b>' + whyKeys.length + ' hücre program tarafından seçilmiş / değerlendirilmiş durumda.</b>');
     if (whyKeys.length) {
-      gapBox += '<p class="hint" style="margin:6px 0">Hangi gün, hangi kişi yazıldı ve neden:</p>';
+      gapBox += '<p class="hint" style="margin:6px 0">Hangi gün, hangi kişi yazıldı ve neden (satıra tıklayınca ayrıntılı gerekçe açılır):</p>';
       for (const key of whyKeys) { const [d, t, i] = key.split('|'); const pid = ((cx.g[d] || {})[t] || [])[i];
-        gapBox += `<div style="border-top:1px solid var(--line);padding:6px 0"><b>${fmtDay(k, +d)} ${DAYS[weekdayOf(y, m, +d)]}</b> – ${typeLabel(t)} → <b>${esc(personName(pid))}</b><br><span class="sub">${esc(mo.gapWhy[key])}</span></div>`; }
+        gapBox += `<details style="border-top:1px solid var(--line);padding:6px 0"><summary style="cursor:pointer"><b>${fmtDay(k, +d)} ${DAYS[weekdayOf(y, m, +d)]}</b> – ${typeLabel(t)} → <b>${esc(personName(pid))}</b>${(mo.gapAuto || {})[key] ? '' : ' <span class="sub">(elle seçildi)</span>'}</summary><div class="sub" style="line-height:1.5;margin:4px 0 0 14px">${esc(mo.gapWhy[key]).replace(/\n/g, '<br>')}</div></details>`; }
     }
     gapBox += '</div>';
   }
@@ -2342,6 +2507,7 @@ function renderGap() {
     <div class="row"><button class="primary" id="gapBtn" onclick="gapAutoFill()" ${empties.length ? '' : 'disabled'}>Boşlukların hepsini otomatik doldur</button>
       <button onclick="gapFromSchedule()">Nöbet Çizelgesi sekmesindeki taslağı al</button>
       <button onclick="gapToSchedule()">Nöbet Çizelgesi sekmesine aktar</button>
+      <button onclick="printGapWhy()" ${Object.keys(mo.gapWhy || {}).length ? '' : 'disabled'}>Açıklamaları yazdır / PDF</button>
       <button class="danger" onclick="gapClear()">Temizle</button></div>
     ${gapBox}
     ${extOf(k) ? '<p class="hint">ℹ Bu tabloda 1 Ocak da son satır olarak yer alır.</p>' : ''}
@@ -2371,13 +2537,15 @@ function renderGap() {
   h += `<div class="card"><h2>Boşluklar ve uygun kişiler (${empties.length})</h2>`;
   if (!empties.length) h += '<div class="problems ok">Boş yer kalmadı.</div>';
   else {
-    h += '<p class="hint">Yeşil: hiçbir sorun yok. Turuncu: yazılabilir ama uyarı var (üzerine gelince nedeni görünür). Her isimde parantez: <i>şu anki hakediş puanı / vardiya sayısı</i>. Sıralama, puanı en geride olandan başlar.</p>';
+    h += '<p class="hint">Sıralama Nöbet Çizelgesi motorunun ölçütleriyle yapılır: önce istekler, sonra kural seviyesindeki adalet (nöbet sayısı aralığı, aynı hafta sonu iki gün, herkes bir almadan ikinci Per/Cum/Cmt/Paz 24 saat yok, puan ve 24 saat aralığı), sonra kişinin geçen ay dahil hedefine göre eksiği (nöbet ve puan eşit önemde), eşitlikte ayda kalan müsait günü az olan. <b>1.</b> en uygun kişidir. Yeşil: sorun yok; turuncu: yazılabilir ama bir kural/uyarı zorlanır (üzerine gelince nedeni görünür). Parantez: <i>şu anki hakediş puanı / nöbet sayısı</i>. "Neden bu sıra?" satırı sıralamanın gerekçesini açar.</p>';
     for (const s of empties) {
       const c = gapCandidates(cx, s.d, s.t); const ok = c.filter(x => !x.hard.length); const no = c.filter(x => x.hard.length);
       h += `<div style="border-top:1px solid var(--line);padding:8px 0"><b>${fmtDay(k, s.d)} ${DAYS[weekdayOf(y, m, s.d)]}</b> – ${typeLabel(s.t)} <span class="sub">(+${hakedis(k, s.d, typeHours(s.t))} puan)</span><br>`;
       if (!ok.length) h += '<span style="color:var(--bad-line);font-weight:600">Kurallara uyan kimse yok.</span> ';
-      h += ok.map(x => `<span class="chip ${x.warn.length ? 'warn' : 'ok'}" title="${esc(x.warn.join(' • ') || 'Uygun')}" onclick="setGapCell(${s.d},'${s.t}',${s.i},'${x.p.id}')">${esc(x.p.name)} <small>(${x.pts}/${x.total})</small>${x.warn.length ? ' ⚠' : ''}</span>`).join('');
-      if (no.length) h += `<details style="margin-top:4px"><summary class="sub" style="cursor:pointer">Yazılamayacaklar (${no.length}) ve nedenleri</summary><ul style="margin:4px 0">${no.map(x => `<li><b>${esc(x.p.name)}</b>: ${esc(x.hard.join('; '))}</li>`).join('')}</ul></details>`;
+      h += ok.map((x, j) => { const tip = [gStat(x), `mazeretsiz gün ${x.availDays}` + (x.multi ? `, kalan müsait gün ${x.freeDays}` : '')].concat(x.rules.map(r => r.x), x.warn).join(' • ');
+        return `<span class="chip ${x.rules.length || x.warn.length ? 'warn' : 'ok'}" title="${esc(tip)}" onclick="pickGap(${s.d},'${s.t}',${s.i},'${x.p.id}')">${j === 0 ? '<b>1.</b> ' : ''}${esc(x.p.name)}${x.req ? ' ✓istek' : ''} <small>(${x.pts}/${x.total})</small>${x.rules.length || x.warn.length ? ' ⚠' : ''}</span>`; }).join('');
+      if (ok.length > 1) h += `<details style="margin-top:4px"><summary class="sub" style="cursor:pointer">Neden bu sıra?</summary><div class="sub" style="line-height:1.5;margin:4px 0 0 14px">${[`<b>${esc(gN(ok[0]))}</b> öne çıkıyor: ${esc(gStat(ok[0]))}; ayda mazeretsiz günü ${ok[0].availDays}${ok[0].multi ? ', kalan müsait günü ' + ok[0].freeDays : ''}.`].concat(ok.slice(1, 5).map(b => `• ${esc(gN(b))} yerine ${esc(gN(ok[0]))}: ${esc(gapReason(ok[0], b))}`)).join('<br>')}</div></details>`;
+      if (no.length) h += `<details style="margin-top:4px"><summary class="sub" style="cursor:pointer">Yazılamayacaklar (${no.length}) ve nedenleri</summary><ul style="margin:4px 0">${no.map(x => `<li><b>${esc(x.p.name)}</b>: ${esc(x.hard.map(hh => hh.x).join('; '))}</li>`).join('')}</ul></details>`;
       h += '</div>';
     }
   }
@@ -2784,15 +2952,15 @@ function renderPrintCalendar(k, screen) {
 let _printTitle = null, _oldTitle = null;
 window.addEventListener('beforeprint', () => {
   _oldTitle = document.title;
-  document.title = _printTitle || (monthTitle(state.currentMonth) + ' Nöbet Çizelgesi - Kartal Şehir Hastanesi v1.10');
+  document.title = _printTitle || (monthTitle(state.currentMonth) + ' Nöbet Çizelgesi - Kartal Şehir Hastanesi v1.13');
 });
 window.addEventListener('afterprint', () => {
   if (_oldTitle) document.title = _oldTitle;
-  document.body.classList.remove('psum'); _printTitle = null;
+  document.body.classList.remove('psum'); document.body.classList.remove('pgap'); _printTitle = null;
 });
-function printSchedule() { _printTitle = monthTitle(state.currentMonth) + ' Nöbet Çizelgesi - Kartal Şehir Hastanesi v1.10'; window.print(); }
+function printSchedule() { _printTitle = monthTitle(state.currentMonth) + ' Nöbet Çizelgesi - Kartal Şehir Hastanesi v1.13'; window.print(); }
 function printSummary() {
-  _printTitle = monthTitle(state.currentMonth) + ' Nöbet Dağılım Özeti - Kartal Şehir Hastanesi v1.10';
+  _printTitle = monthTitle(state.currentMonth) + ' Nöbet Dağılım Özeti - Kartal Şehir Hastanesi v1.13';
   document.body.classList.add('psum');
   window.print();
   setTimeout(() => document.body.classList.remove('psum'), 500);
