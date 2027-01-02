@@ -3349,9 +3349,15 @@ function showEgg(){
   document.addEventListener('keydown',kd,true);
   o.querySelector('.gx').addEventListener('click',e=>{e.stopPropagation();close()});
 }
-document.querySelectorAll('.elogo').forEach(l=>{l.style.cursor='default';l.style.touchAction='manipulation';
-  l.addEventListener('click',()=>{clearTimeout(eggT);eggN++;if(eggN>=3){eggN=0;showEgg();return}eggT=setTimeout(()=>{eggN=0},2500)})});
+{const hb=document.querySelector('header');hb.style.touchAction='manipulation';
+  hb.addEventListener('click',e=>{if(e.target.closest('button,a,input,select,textarea,label,#egg'))return;clearTimeout(eggT);eggN++;if(eggN>=3){eggN=0;showEgg();return}eggT=setTimeout(()=>{eggN=0},2500)})}
 }
 })();
 </script>
+<style id="tabela-isik">
+/* ---- E logosu: parlak kutu, hiç sönmeden yavaşça parlayıp kısılan (nefes alan) ışık ---- */
+@keyframes eNefes{0%,100%{filter:brightness(1.15) drop-shadow(0 3px 2px rgba(0,0,0,.75)) drop-shadow(0 0 6px rgba(255,70,70,1)) drop-shadow(0 0 20px rgba(255,30,45,.85))}50%{filter:brightness(.8) drop-shadow(0 3px 2px rgba(0,0,0,.75)) drop-shadow(0 0 2px rgba(255,70,70,.5))}}
+.elogo:not(.armed){animation:eNefes 2.6s ease-in-out infinite!important}
+@media (prefers-reduced-motion:reduce){.elogo:not(.armed){animation:none!important}}
+</style>
 </body></html>
